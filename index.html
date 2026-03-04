@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentor Crypto — Legado</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #08090d;
+  --surface: #0e1118;
+  --card:    #12161f;
+  --card2:   #161b26;
+  --border:  #1e2535;
+  --border2: #283147;
+  --text:    #dce8f5;
+  --muted:   #4d6380;
+  --muted2:  #7a9ab8;
+  --gold:    #c8922a;
+  --gold-b:  #e0a93a;
+  --gold-dim:rgba(200,146,42,0.10);
+  --green:   #1d8a4e;
+  --green-b: #26c76b;
+  --green-dim:rgba(38,199,107,0.09);
+  --red:     #a82d2d;
+  --red-b:   #e84040;
+  --red-dim: rgba(232,64,64,0.09);
+  --blue:    #2472b5;
+  --blue-b:  #3d9de0;
+  --blue-dim:rgba(61,157,224,0.09);
+  --amber:   #d4a017;
+  --purple:  #7c5cbf;
+  --purple-b:#a07de0;
+  --r: 6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:14px;
+  line-height:1.65;
+  min-height:100vh;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;height:58px;
+  background:rgba(8,9,13,0.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#7a4a10);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+  box-shadow:0 0 16px rgba(200,146,42,0.25);
+}
+.brand-text{}
+.brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--gold-b);
+  letter-spacing:0.5px;
+}
+.brand-sub{font-size:0.6rem;color:var(--muted);letter-spacing:1.8px;text-transform:uppercase;margin-top:-1px;}
+
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.live-dot{
+  display:flex;align-items:center;gap:5px;
+  font-size:0.6rem;font-weight:600;letter-spacing:1.5px;
+  padding:3px 10px;border-radius:20px;
+}
+.live-dot.ok{background:var(--green-dim);border:1px solid rgba(38,199,107,0.2);color:var(--green-b);}
+.live-dot.err{background:var(--red-dim);border:1px solid rgba(232,64,64,0.2);color:var(--red-b);}
+.dot{width:5px;height:5px;border-radius:50%;animation:blink 1.5s infinite;}
+.dot-g{background:var(--green-b);}
+.dot-r{background:var(--red-b);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.15}}
+.clock-display{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.75rem;color:var(--muted2);
+  padding:3px 8px;background:var(--card);
+  border:1px solid var(--border);border-radius:4px;
+}
+.btn-small{
+  padding:4px 12px;border-radius:4px;
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted2);font-family:'IBM Plex Sans',sans-serif;
+  font-size:0.65rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;letter-spacing:0.5px;
+}
+.btn-small:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── TICKER STRIP ── */
+.ticker{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;padding:0;height:40px;
+  position:relative;
+}
+.ticker-inner{
+  display:flex;align-items:center;gap:0;
+  height:100%;white-space:nowrap;
+  animation:tickerScroll 60s linear infinite;
+}
+.ticker-inner:hover{animation-play-state:paused;}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 20px;border-right:1px solid var(--border);
+  height:100%;flex-shrink:0;
+}
+.t-sym{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;color:var(--muted2);}
+.t-price{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;font-weight:600;color:var(--text);}
+.t-chg{font-size:0.65rem;font-weight:600;}
+.up{color:var(--green-b);}
+.dn{color:var(--red-b);}
+.neu{color:var(--muted);}
+
+/* ── MAIN LAYOUT ── */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:calc(100vh - 98px);}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  border-right:1px solid var(--border);
+  padding:20px 0;
+  position:sticky;top:58px;height:calc(100vh - 98px);
+  overflow-y:auto;background:var(--surface);
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+.nav-section{padding:0 16px;margin-bottom:6px;}
+.nav-label{
+  font-size:0.55rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  padding:8px 8px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--r);
+  cursor:pointer;transition:all 0.18s;
+  font-size:0.78rem;font-weight:500;color:var(--muted2);
+  border:1px solid transparent;margin-bottom:2px;
+}
+.nav-item:hover{background:var(--card);color:var(--text);border-color:var(--border);}
+.nav-item.active{background:var(--card2);color:var(--gold-b);border-color:rgba(200,146,42,0.2);}
+.nav-icon{font-size:0.95rem;width:18px;text-align:center;flex-shrink:0;}
+.nav-badge{
+  margin-left:auto;font-size:0.58rem;font-weight:700;
+  padding:1px 6px;border-radius:20px;
+  background:var(--red-dim);border:1px solid rgba(232,64,64,0.25);color:var(--red-b);
+}
+
+/* mini market sidebar */
+.sidebar-market{padding:0 16px;margin-top:16px;}
+.sm-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 8px;border-radius:var(--r);
+  border:1px solid transparent;margin-bottom:2px;
+  transition:all 0.15s;cursor:default;
+}
+.sm-item:hover{background:var(--card);border-color:var(--border);}
+.sm-sym{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;color:var(--text);}
+.sm-price{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted2);}
+.sm-right{text-align:right;}
+.sm-chg{font-size:0.62rem;font-weight:600;}
+
+/* ── MAIN CONTENT ── */
+.main{padding:24px 28px 60px;overflow-y:auto;}
+@media(max-width:860px){.main{padding:16px 14px 60px;}}
+
+/* ── PANES ── */
+.pane{display:none;}
+.pane.active{display:block;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── SECTION HEADERS ── */
+.sec-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;color:var(--text);
+}
+.sec-sub{font-size:0.7rem;color:var(--muted);margin-left:auto;font-family:'IBM Plex Mono',monospace;}
+
+/* ── MENTOR CARD ── */
+.mentor-hero{
+  background:linear-gradient(135deg,#0c1320 0%,#090d16 60%,#0a0e18 100%);
+  border:1px solid var(--border2);
+  border-left:3px solid var(--gold);
+  border-radius:var(--r);
+  padding:22px 24px;margin-bottom:18px;
+  position:relative;overflow:hidden;
+}
+.mentor-hero::after{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(200,146,42,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.mentor-tag{
+  font-size:0.58rem;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.mentor-msg{
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:0.92rem;color:var(--text);line-height:1.75;
+}
+.mentor-msg strong{color:var(--gold-b);}
+.mentor-footer{
+  margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--border);
+  display:flex;gap:16px;flex-wrap:wrap;
+}
+.mentor-stat{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);}
+.mentor-stat b{color:var(--text);}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:10px 16px;margin-bottom:18px;
+  font-size:0.68rem;
+}
+.sb-item{display:flex;gap:5px;align-items:center;}
+.sb-label{color:var(--muted);}
+.sb-val{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text);}
+.window-open{color:var(--green-b)!important;}
+.window-closed{color:var(--red-b)!important;}
+
+/* ── ALERT CARDS ── */
+.alert-card{
+  border-radius:var(--r);padding:16px 18px;
+  margin-bottom:10px;
+  border:1px solid transparent;
+  animation:fadeUp 0.35s ease;
+  position:relative;overflow:hidden;
+}
+.alert-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+}
+.alert-card.buy{background:var(--green-dim);border-color:rgba(38,199,107,0.15);}
+.alert-card.buy::before{background:var(--green-b);}
+.alert-card.sell{background:var(--red-dim);border-color:rgba(232,64,64,0.15);}
+.alert-card.sell::before{background:var(--red-b);}
+.alert-card.hold{background:var(--gold-dim);border-color:rgba(200,146,42,0.15);}
+.alert-card.hold::before{background:var(--gold);}
+
+.alert-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.alert-sym{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:600;}
+.buy .alert-sym{color:var(--green-b);}
+.sell .alert-sym{color:var(--red-b);}
+.hold .alert-sym{color:var(--gold-b);}
+
+.action-pill{
+  padding:2px 10px;border-radius:20px;
+  font-size:0.6rem;font-weight:700;letter-spacing:1.5px;
+}
+.buy .action-pill{background:var(--green-dim);color:var(--green-b);border:1px solid rgba(38,199,107,0.35);}
+.sell .action-pill{background:var(--red-dim);color:var(--red-b);border:1px solid rgba(232,64,64,0.35);}
+.hold .action-pill{background:var(--gold-dim);color:var(--gold-b);border:1px solid rgba(200,146,42,0.35);}
+
+.alert-price{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--muted2);margin-left:auto;}
+.alert-name{font-size:0.72rem;color:var(--muted);}
+
+.alert-explanation{
+  font-size:0.78rem;color:var(--text);
+  line-height:1.7;margin-bottom:10px;
+}
+.alert-explanation em{color:var(--muted2);font-style:normal;}
+
+.indicators{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ind{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.63rem;padding:3px 9px;border-radius:4px;
+  background:rgba(0,0,0,0.25);border:1px solid var(--border2);color:var(--text);
+}
+.ind.bull{border-color:rgba(38,199,107,0.4);color:var(--green-b);background:var(--green-dim);}
+.ind.bear{border-color:rgba(232,64,64,0.4);color:var(--red-b);background:var(--red-dim);}
+.ind.neu{border-color:rgba(200,146,42,0.35);color:var(--gold-b);background:var(--gold-dim);}
+
+.why-box{
+  background:rgba(0,0,0,0.2);border-radius:4px;
+  padding:10px 12px;font-size:0.74rem;color:var(--muted2);
+  line-height:1.65;border-left:2px solid var(--border2);
+}
+.why-box b{color:var(--text);}
+
+.alert-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;flex-wrap:wrap;gap:4px;
+}
+.alert-time{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);}
+.confianca{font-size:0.6rem;font-weight:700;letter-spacing:0.5px;}
+
+/* ── FNG ── */
+.fng-block{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 22px;margin-bottom:14px;
+  display:flex;align-items:center;gap:20px;
+}
+.fng-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:3rem;font-weight:600;
+  flex-shrink:0;width:80px;text-align:center;
+}
+.fng-right{flex:1;}
+.fng-label{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px;}
+.fng-bar-wrap{position:relative;height:8px;border-radius:4px;overflow:hidden;margin:8px 0;background:linear-gradient(90deg,#e84040,#e67e22,#e0a93a,#26c76b);}
+.fng-cursor{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--bg);box-shadow:0 0 6px rgba(255,255,255,0.4);transition:left 0.5s ease;}
+.fng-desc{font-size:0.76rem;color:var(--muted);line-height:1.6;}
+.fng-teach{background:rgba(0,0,0,0.2);border-radius:4px;padding:10px 12px;font-size:0.75rem;color:var(--text);line-height:1.65;margin-top:10px;border-left:2px solid var(--gold);}
+.fng-teach b{color:var(--gold-b);}
+
+/* ── NEWS CARDS ── */
+.news-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 16px;margin-bottom:8px;
+  transition:border-color 0.2s;cursor:pointer;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.news-card:hover{border-color:var(--border2);}
+.news-source{
+  font-size:0.58rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;padding:2px 7px;border-radius:3px;
+  flex-shrink:0;margin-top:2px;
+}
+.ns-globo{background:rgba(61,157,224,0.12);color:var(--blue-b);border:1px solid rgba(61,157,224,0.2);}
+.ns-cointelegraph{background:rgba(200,146,42,0.12);color:var(--gold-b);border:1px solid rgba(200,146,42,0.2);}
+.ns-coindesk{background:rgba(124,92,191,0.12);color:var(--purple-b);border:1px solid rgba(124,92,191,0.2);}
+.ns-decrypt{background:rgba(38,199,107,0.1);color:var(--green-b);border:1px solid rgba(38,199,107,0.2);}
+.ns-default{background:rgba(30,37,53,0.8);color:var(--muted2);border:1px solid var(--border);}
+.news-body{flex:1;min-width:0;}
+.news-title{font-size:0.82rem;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px;}
+.news-title a{color:inherit;text-decoration:none;}
+.news-title a:hover{color:var(--gold-b);}
+.news-desc{font-size:0.72rem;color:var(--muted);line-height:1.5;}
+.news-date{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);margin-top:5px;}
+.news-impact{
+  margin-top:6px;display:inline-flex;align-items:center;gap:4px;
+  font-size:0.62rem;font-weight:600;padding:2px 8px;border-radius:3px;
+}
+.ni-bull{background:var(--green-dim);color:var(--green-b);border:1px solid rgba(38,199,107,0.25);}
+.ni-bear{background:var(--red-dim);color:var(--red-b);border:1px solid rgba(232,64,64,0.25);}
+.ni-neu{background:var(--gold-dim);color:var(--gold-b);border:1px solid rgba(200,146,42,0.25);}
+
+/* ── CANDLES ── */
+.candle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:700px){.candle-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:420px){.candle-grid{grid-template-columns:1fr;}}
+.candle-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 14px;
+  transition:all 0.2s;
+}
+.candle-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.candle-svg{display:flex;justify-content:center;margin-bottom:12px;}
+.c-name{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;margin-bottom:4px;}
+.c-pill{display:inline-block;font-size:0.58rem;font-weight:700;letter-spacing:1.5px;padding:2px 9px;border-radius:20px;margin-bottom:8px;}
+.cp-buy{background:var(--green-dim);color:var(--green-b);border:1px solid rgba(38,199,107,0.3);}
+.cp-sell{background:var(--red-dim);color:var(--red-b);border:1px solid rgba(232,64,64,0.3);}
+.cp-hold{background:var(--gold-dim);color:var(--gold-b);border:1px solid rgba(200,146,42,0.3);}
+.c-desc{font-size:0.72rem;color:var(--muted);line-height:1.5;margin-bottom:8px;}
+.c-tip{
+  font-size:0.7rem;color:var(--text);line-height:1.55;
+  padding:8px 10px;background:rgba(0,0,0,0.2);border-radius:4px;
+  border-left:2px solid var(--gold);
+}
+.c-tip b{color:var(--gold-b);}
+
+/* ── GLOSSARY ── */
+.gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:600px){.gloss-grid{grid-template-columns:1fr;}}
+.g-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 15px;
+  transition:border-color 0.18s;
+}
+.g-card:hover{border-color:var(--border2);}
+.g-term{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;color:var(--gold-b);margin-bottom:5px;}
+.g-def{font-size:0.74rem;color:var(--muted2);line-height:1.55;}
+.g-example{font-size:0.7rem;color:var(--text);margin-top:6px;padding:5px 8px;background:rgba(0,0,0,0.2);border-radius:3px;font-style:italic;}
+
+/* ── GRID 2 ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:620px){.grid2{grid-template-columns:1fr;}}
+
+/* ── INDICATOR EXPLAIN CARD ── */
+.ind-explain{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 18px;
+}
+.ie-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.ie-body{font-size:0.76rem;color:var(--muted);line-height:1.65;}
+.ie-body b{color:var(--text);}
+.ie-example{
+  margin-top:8px;padding:8px 12px;
+  background:rgba(0,0,0,0.2);border-radius:4px;
+  font-size:0.72rem;color:var(--text);line-height:1.6;
+  border-left:2px solid var(--gold);
+}
+
+/* ── LOADING / ERROR ── */
+.loading{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;padding:30px;color:var(--muted);font-size:0.78rem;
+}
+.spinner{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--border2);border-top-color:var(--gold);
+  animation:spin 0.7s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{
+  background:var(--red-dim);border:1px solid rgba(232,64,64,0.25);
+  border-radius:var(--r);padding:12px 16px;font-size:0.78rem;color:var(--red-b);
+}
+.warn-box{
+  background:var(--gold-dim);border:1px solid rgba(200,146,42,0.2);
+  border-radius:var(--r);padding:10px 14px;font-size:0.75rem;color:var(--gold-b);
+  margin-bottom:12px;
+}
+
+/* ── REFRESH BTN ── */
+.refresh-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px;margin-top:16px;
+  background:transparent;border:1px solid var(--border2);
+  border-radius:var(--r);color:var(--muted2);
+  font-family:'IBM Plex Sans',sans-serif;font-size:0.78rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.refresh-btn:hover{border-color:var(--gold);color:var(--gold);}
+.refresh-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.next-update{text-align:center;font-size:0.62rem;color:var(--muted);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;padding:16px;
+  font-size:0.68rem;color:var(--muted);
+  border-top:1px solid var(--border);margin-top:40px;line-height:1.8;
+}
+.footer-name{font-family:'Playfair Display',serif;color:var(--gold-b);font-size:0.85rem;}
+
+/* ── TELEGRAM CONFIG ── */
+.tg-setup{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;
+}
+.tg-step{
+  display:flex;gap:14px;margin-bottom:16px;
+  padding-bottom:16px;border-bottom:1px solid var(--border);
+}
+.tg-step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.step-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold-dim);border:1px solid rgba(200,146,42,0.3);
+  color:var(--gold-b);font-size:0.7rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step-body{flex:1;}
+.step-title{font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.step-desc{font-size:0.74rem;color:var(--muted);line-height:1.6;}
+.step-code{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.75rem;color:var(--gold-b);
+  background:rgba(0,0,0,0.3);border:1px solid var(--border2);
+  border-radius:4px;padding:5px 10px;display:inline-block;margin-top:5px;
+}
+.tg-input{
+  width:100%;padding:10px 12px;margin-top:8px;
+  background:var(--bg);border:1px solid var(--border2);
+  border-radius:4px;color:var(--text);
+  font-family:'IBM Plex Mono',monospace;font-size:0.8rem;outline:none;
+  transition:border-color 0.2s;
+}
+.tg-input:focus{border-color:var(--gold);}
+.tg-btn{
+  margin-top:10px;padding:10px 20px;
+  background:var(--gold-dim);border:1px solid rgba(200,146,42,0.3);
+  border-radius:4px;color:var(--gold-b);
+  font-family:'IBM Plex Sans',sans-serif;font-size:0.78rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.tg-btn:hover{background:var(--gold);color:#000;}
+.tg-status-ok{
+  background:var(--green-dim);border:1px solid rgba(38,199,107,0.25);
+  border-radius:4px;padding:8px 12px;font-size:0.74rem;color:var(--green-b);
+  margin-top:8px;display:none;
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🪙</div>
+    <div class="brand-text">
+      <div class="brand-name">Mentor Crypto</div>
+      <div class="brand-sub">Legado · Ciência · Dados reais</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="live-dot ok" id="liveBadge"><div class="dot dot-g"></div><span id="liveText">CARREGANDO</span></div>
+    <div class="clock-display" id="clock">--:--:--</div>
+    <button class="btn-small" id="refreshBtn" onclick="iniciar(true)">↺ Atualizar</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-inner" id="tickerInner"><div class="loading" style="padding:0 20px"><div class="spinner"></div></div></div></div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section">
+      <div class="nav-label">Painel Principal</div>
+      <div class="nav-item active" onclick="go('alertas',this)">
+        <span class="nav-icon">🔔</span> Sinais de Trade
+        <span class="nav-badge" id="alertCount" style="display:none">0</span>
+      </div>
+      <div class="nav-item" onclick="go('fng',this)">
+        <span class="nav-icon">😰</span> Fear & Greed
+      </div>
+      <div class="nav-item" onclick="go('noticias',this)">
+        <span class="nav-icon">🌍</span> Notícias ao vivo
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Aprender — Legado</div>
+      <div class="nav-item" onclick="go('velas',this)">
+        <span class="nav-icon">📊</span> Escola de Velas
+      </div>
+      <div class="nav-item" onclick="go('indicadores',this)">
+        <span class="nav-icon">🔬</span> Indicadores Técnicos
+      </div>
+      <div class="nav-item" onclick="go('glossario',this)">
+        <span class="nav-icon">📖</span> Glossário
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Configurar</div>
+      <div class="nav-item" onclick="go('telegram',this)">
+        <span class="nav-icon">✈️</span> Telegram (em breve)
+      </div>
+    </div>
+
+    <!-- Mini market -->
+    <div class="sidebar-market" id="sidebarMarket">
+      <div class="nav-label" style="padding-left:8px">Mercado agora</div>
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <div class="sb-item"><span class="sb-label">Hora:</span><span class="sb-val" id="sbTime">--</span></div>
+      <div class="sb-item"><span class="sb-label">Janela de trade:</span><span class="sb-val" id="sbWindow">--</span></div>
+      <div class="sb-item"><span class="sb-label">BTC Dom.:</span><span class="sb-val" id="sbDom">--</span></div>
+      <div class="sb-item"><span class="sb-label">F&G:</span><span class="sb-val" id="sbFng">--</span></div>
+      <div class="sb-item" style="margin-left:auto"><span class="sb-label">Atualizado às</span><span class="sb-val" id="sbUpdate">--</span></div>
+    </div>
+
+    <!-- MENTOR -->
+    <div id="mentorWrap"><div class="loading"><div class="spinner"></div>Analisando dados de mercado...</div></div>
+
+    <!-- PANE: ALERTAS -->
+    <div class="pane active" id="pane-alertas">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">🔔</span>
+        <span class="sec-title">Sinais de Trade</span>
+        <span class="sec-sub">Binance · RSI · MACD · Bollinger · MA</span>
+      </div>
+      <div id="alertasWrap"><div class="loading"><div class="spinner"></div>Calculando indicadores técnicos...</div></div>
+    </div>
+
+    <!-- PANE: FEAR & GREED -->
+    <div class="pane" id="pane-fng">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">😰</span>
+        <span class="sec-title">Fear & Greed Index</span>
+        <span class="sec-sub">alternative.me · ao vivo</span>
+      </div>
+      <div id="fngWrap"><div class="loading"><div class="spinner"></div>Carregando índice...</div></div>
+    </div>
+
+    <!-- PANE: NOTÍCIAS -->
+    <div class="pane" id="pane-noticias">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">🌍</span>
+        <span class="sec-title">Notícias ao vivo</span>
+        <span class="sec-sub">RSS · CryptoPanic · CoinDesk · Globo</span>
+      </div>
+      <div class="warn-box">📡 Notícias carregadas via RSS e APIs públicas — fontes reais, sem IA, sem achismo.</div>
+      <div id="noticiasWrap"><div class="loading"><div class="spinner"></div>Buscando notícias...</div></div>
+    </div>
+
+    <!-- PANE: VELAS -->
+    <div class="pane" id="pane-velas">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">📊</span>
+        <span class="sec-title">Escola de Velas Japonesas</span>
+      </div>
+      <div class="warn-box" style="background:rgba(200,146,42,0.07);border-color:rgba(200,146,42,0.15);color:var(--gold-b);">
+        💛 Seu pai sabia ler velas como poucos. Aprenda cada uma com calma — o mercado sempre conta a mesma história.
+      </div>
+      <div class="candle-grid" id="velaWrap"></div>
+    </div>
+
+    <!-- PANE: INDICADORES -->
+    <div class="pane" id="pane-indicadores">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">🔬</span>
+        <span class="sec-title">Indicadores Técnicos</span>
+      </div>
+      <div class="warn-box" style="background:rgba(200,146,42,0.07);border-color:rgba(200,146,42,0.15);color:var(--gold-b);">
+        💛 Esses são os instrumentos que traders como seu pai usavam para tomar decisões baseadas em evidência, não em sentimento.
+      </div>
+      <div class="grid2" id="indicadoresWrap"></div>
+    </div>
+
+    <!-- PANE: GLOSSÁRIO -->
+    <div class="pane" id="pane-glossario">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">📖</span>
+        <span class="sec-title">Glossário — Sem enrolação</span>
+      </div>
+      <div class="gloss-grid" id="glossWrap"></div>
+    </div>
+
+    <!-- PANE: TELEGRAM -->
+    <div class="pane" id="pane-telegram">
+      <div class="sec-head">
+        <span style="font-size:1.1rem">✈️</span>
+        <span class="sec-title">Alertas no Telegram</span>
+      </div>
+      <div class="warn-box">⚡ Esta funcionalidade requer uma API key da Anthropic para enviar análises completas. Configure quando estiver pronto.</div>
+      <div class="tg-setup" id="tgSetup">
+        <div class="tg-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Abra o Telegram e procure @BotFather</div>
+            <div class="step-desc">O BotFather é o bot oficial do Telegram para criar outros bots. Busque por <b>@BotFather</b> na barra de pesquisa do Telegram.</div>
+          </div>
+        </div>
+        <div class="tg-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Crie seu bot</div>
+            <div class="step-desc">Envie o comando abaixo para o BotFather:</div>
+            <div class="step-code">/newbot</div>
+            <div class="step-desc" style="margin-top:6px">Escolha um nome e um username (precisa terminar em <b>bot</b>). O BotFather vai te dar um <b>Token</b> — guarde bem.</div>
+          </div>
+        </div>
+        <div class="tg-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Cole o token aqui</div>
+            <input class="tg-input" id="tgToken" placeholder="1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ..." />
+          </div>
+        </div>
+        <div class="tg-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Descubra seu Chat ID</div>
+            <div class="step-desc">Abra seu bot no Telegram, envie qualquer mensagem. Depois, abra este link no browser (substituindo TOKEN pelo seu):</div>
+            <div class="step-code">https://api.telegram.org/botTOKEN/getUpdates</div>
+            <div class="step-desc" style="margin-top:6px">Procure o campo <b>"id"</b> dentro de <b>"chat"</b> — esse é seu Chat ID.</div>
+            <input class="tg-input" id="tgChatId" placeholder="Seu Chat ID (ex: 123456789)" style="margin-top:8px" />
+          </div>
+        </div>
+        <div class="tg-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Testar e salvar</div>
+            <button class="tg-btn" onclick="salvarTelegram()">✅ Salvar e testar conexão</button>
+            <div class="tg-status-ok" id="tgOk">✅ Telegram configurado! Você receberá alertas quando houver sinais fortes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="refresh-btn" id="mainRefreshBtn" onclick="iniciar(true)">↺ Atualizar todos os dados agora</button>
+    <div class="next-update" id="nextUpdate"></div>
+
+    <div class="footer">
+      <div class="footer-name">Mentor Crypto — Legado</div>
+      <div style="margin-top:4px">Feito com ciência, não achismo · Para preservar e honrar um conhecimento que merece ser passado adiante</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════════════
+const HORA_INICIO = 10, HORA_FIM = 21;
+const COINS = [
+  {sym:'BTC', name:'Bitcoin',          pair:'BTCUSDT'},
+  {sym:'ETH', name:'Ethereum',         pair:'ETHUSDT'},
+  {sym:'SOL', name:'Solana',           pair:'SOLUSDT'},
+  {sym:'XRP', name:'XRP',              pair:'XRPUSDT'},
+  {sym:'BNB', name:'BNB',              pair:'BNBUSDT'},
+  {sym:'ADA', name:'Cardano',          pair:'ADAUSDT'},
+  {sym:'AVAX',name:'Avalanche',        pair:'AVAXUSDT'},
+  {sym:'DOT', name:'Polkadot',         pair:'DOTUSDT'},
+  {sym:'LTC', name:'Litecoin',         pair:'LTCUSDT'},
+  {sym:'DOGE',name:'Dogecoin',         pair:'DOGEUSDT'},
+  {sym:'LINK',name:'Chainlink',        pair:'LINKUSDT'},
+  {sym:'ATOM',name:'Cosmos',           pair:'ATOMUSDT'},
+];
+
+let countdownTimer = null;
+
+// ══════════════════════════════════════════════════════════
+//  NAVEGAÇÃO
+// ══════════════════════════════════════════════════════════
+function go(id, el){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+
+  // Lazy load
+  if(id==='fng') loadFNG();
+  if(id==='noticias') loadNoticias();
+  if(id==='velas') renderVelas();
+  if(id==='indicadores') renderIndicadores();
+  if(id==='glossario') renderGlossario();
+}
+
+// ══════════════════════════════════════════════════════════
+//  RELÓGIO
+// ══════════════════════════════════════════════════════════
+function tick(){
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const str = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('clock').textContent = str;
+  document.getElementById('sbTime').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const inW = now.getHours()>=HORA_INICIO && now.getHours()<HORA_FIM;
+  const sw = document.getElementById('sbWindow');
+  sw.textContent = inW ? `✅ ABERTA` : `⛔ FECHADA`;
+  sw.className = 'sb-val ' + (inW ? 'window-open' : 'window-closed');
+}
+setInterval(tick,1000); tick();
+
+// ══════════════════════════════════════════════════════════
+//  BINANCE — KLINES (candles brutos)
+// ══════════════════════════════════════════════════════════
+async function getKlines(pair, interval='15m', limit=120){
+  const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${pair}&interval=${interval}&limit=${limit}`);
+  const d = await r.json();
+  return d.map(x=>({
+    open: parseFloat(x[1]), high: parseFloat(x[2]),
+    low:  parseFloat(x[3]), close:parseFloat(x[4]),
+    vol:  parseFloat(x[5])
+  }));
+}
+
+async function getTicker(pair){
+  const r = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${pair}`);
+  return r.json();
+}
+
+// ══════════════════════════════════════════════════════════
+//  INDICADORES TÉCNICOS — TODOS CALCULADOS LOCALMENTE
+// ══════════════════════════════════════════════════════════
+function calcRSI(candles, period=14){
+  const c = candles.map(x=>x.close);
+  let gains=0,losses=0;
+  for(let i=1;i<=period;i++){
+    const d=c[i]-c[i-1];
+    if(d>0) gains+=d; else losses+=Math.abs(d);
+  }
+  let ag=gains/period, al=losses/period;
+  for(let i=period+1;i<c.length;i++){
+    const d=c[i]-c[i-1];
+    ag=(ag*(period-1)+(d>0?d:0))/period;
+    al=(al*(period-1)+(d<0?Math.abs(d):0))/period;
+  }
+  if(al===0) return 100;
+  return parseFloat((100-(100/(1+ag/al))).toFixed(1));
+}
+
+function calcEMA(values, period){
+  const k=2/(period+1);
+  let ema=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+  for(let i=period;i<values.length;i++) ema=values[i]*k+ema*(1-k);
+  return ema;
+}
+
+function calcMA(candles, period){
+  const c=candles.map(x=>x.close);
+  return c.slice(-period).reduce((a,b)=>a+b,0)/period;
+}
+
+function calcMACD(candles){
+  const closes=candles.map(x=>x.close);
+  // EMA12, EMA26
+  const k12=2/13, k26=2/27;
+  let e12=closes.slice(0,12).reduce((a,b)=>a+b,0)/12;
+  let e26=closes.slice(0,26).reduce((a,b)=>a+b,0)/26;
+  const macdLine=[];
+  for(let i=12;i<closes.length;i++) e12=closes[i]*k12+e12*(1-k12);
+  for(let i=26;i<closes.length;i++) e26=closes[i]*k26+e26*(1-k26);
+  // simplified: last MACD value
+  const macdVal=e12-e26;
+  // Signal: EMA9 of MACD — approximate
+  return {macd:parseFloat(macdVal.toFixed(4)), signal:0, histogram:parseFloat(macdVal.toFixed(4))};
+}
+
+function calcBollinger(candles, period=20){
+  const closes=candles.map(x=>x.close);
+  const slice=closes.slice(-period);
+  const ma=slice.reduce((a,b)=>a+b,0)/period;
+  const variance=slice.reduce((a,b)=>a+(b-ma)**2,0)/period;
+  const std=Math.sqrt(variance);
+  return {upper:ma+2*std, middle:ma, lower:ma-2*std};
+}
+
+function calcVolumeTrend(candles){
+  const vols=candles.map(x=>x.vol);
+  const recent=vols.slice(-5).reduce((a,b)=>a+b,0)/5;
+  const older=vols.slice(-20,-5).reduce((a,b)=>a+b,0)/15;
+  return recent/older; // >1 = volume crescente
+}
+
+// ══════════════════════════════════════════════════════════
+//  GERAÇÃO DE SINAL — BASEADO EM EVIDÊNCIAS
+// ══════════════════════════════════════════════════════════
+function gerarSinal(coin, candles, ticker){
+  const rsi=calcRSI(candles,14);
+  const ma9=calcMA(candles,9);
+  const ma21=calcMA(candles,21);
+  const ma50=calcMA(candles,50);
+  const bb=calcBollinger(candles,20);
+  const macd=calcMACD(candles);
+  const volTrend=calcVolumeTrend(candles);
+  const price=parseFloat(ticker.lastPrice);
+  const chg24=parseFloat(ticker.priceChangePercent);
+
+  // Pontuação de sinais
+  let bullPoints=0, bearPoints=0;
+  const evidencias=[];
+  const inds=[];
+
+  // RSI
+  if(rsi<30){bullPoints+=3;evidencias.push('RSI em zona de sobrevenda ('+rsi+') — historicamente o preço tende a recuperar');inds.push({l:'RSI '+rsi,c:'bull'});}
+  else if(rsi<40){bullPoints+=1;evidencias.push('RSI ('+rsi+') moderadamente baixo — pressão vendedora diminuindo');inds.push({l:'RSI '+rsi,c:'neu'});}
+  else if(rsi>70){bearPoints+=3;evidencias.push('RSI em zona de sobrecompra ('+rsi+') — sinal de exaustão compradora');inds.push({l:'RSI '+rsi,c:'bear'});}
+  else if(rsi>60){bearPoints+=1;evidencias.push('RSI ('+rsi+') elevado — atenção a possível correção');inds.push({l:'RSI '+rsi,c:'neu'});}
+  else{inds.push({l:'RSI '+rsi,c:''});}
+
+  // Médias Móveis
+  if(ma9>ma21){bullPoints+=2;evidencias.push('MA9 acima da MA21 — tendência de curto prazo favorável');inds.push({l:'MA9>MA21',c:'bull'});}
+  else{bearPoints+=2;evidencias.push('MA9 abaixo da MA21 — tendência de curto prazo negativa');inds.push({l:'MA9<MA21',c:'bear'});}
+
+  if(price>ma50){bullPoints+=1;inds.push({l:'Preço>MA50',c:'bull'});}
+  else{bearPoints+=1;inds.push({l:'Preço<MA50',c:'bear'});}
+
+  // Bollinger
+  if(price<=bb.lower*1.005){bullPoints+=2;evidencias.push('Preço tocando Banda de Bollinger inferior — zona de suporte estatístico');inds.push({l:'BB Inferior',c:'bull'});}
+  else if(price>=bb.upper*0.995){bearPoints+=2;evidencias.push('Preço tocando Banda de Bollinger superior — zona de resistência estatística');inds.push({l:'BB Superior',c:'bear'});}
+  else{inds.push({l:'BB Meio',c:''});}
+
+  // MACD
+  if(macd.histogram>0){bullPoints+=1;inds.push({l:'MACD +',c:'bull'});}
+  else{bearPoints+=1;inds.push({l:'MACD −',c:'bear'});}
+
+  // Volume
+  if(volTrend>1.3){evidencias.push('Volume '+(volTrend*100-100).toFixed(0)+'% acima da média — movimento com força');inds.push({l:'Vol ↑',c:'bull'});}
+  else if(volTrend<0.7){evidencias.push('Volume baixo — movimento sem convicção');inds.push({l:'Vol ↓',c:'bear'});}
+
+  // Decisão
+  let tipo='hold', acao='AGUARDAR';
+  const total=bullPoints+bearPoints;
+  const confianca=total>0?Math.round((Math.max(bullPoints,bearPoints)/total)*100):50;
+
+  if(bullPoints>=5 && bullPoints>bearPoints*1.5) {tipo='buy';acao='COMPRAR';}
+  else if(bearPoints>=5 && bearPoints>bullPoints*1.5){tipo='sell';acao='VENDER';}
+
+  // Só retorna sinal relevante
+  if(tipo==='hold' && confianca<65) return null;
+
+  // Explicação humana
+  let explicacao='';
+  if(tipo==='buy'){
+    explicacao=`<b>${coin.name}</b> apresenta <strong>${evidencias.length} indicadores técnicos alinhados para alta</strong>. `;
+    if(rsi<35) explicacao+=`O RSI de <strong>${rsi}</strong> indica que o ativo foi vendido em excesso — compradores tendem a entrar nessa faixa. `;
+    if(ma9>ma21) explicacao+=`As médias móveis confirmam a tendência de curto prazo positiva. `;
+    explicacao+=`Isso não é garantia — é uma leitura técnica objetiva.`;
+  } else if(tipo==='sell'){
+    explicacao=`<b>${coin.name}</b> apresenta <strong>${evidencias.length} indicadores técnicos alinhados para baixa</strong>. `;
+    if(rsi>65) explicacao+=`O RSI de <strong>${rsi}</strong> indica sobrecompra — vendedores tendem a assumir. `;
+    if(ma9<ma21) explicacao+=`As médias de curto prazo estão abaixo das de longo prazo — tendência de queda confirmada. `;
+    explicacao+=`Gerenciar risco aqui é mais importante do que buscar ganho.`;
+  } else {
+    explicacao=`<b>${coin.name}</b> em zona neutra — os indicadores não apontam direção clara. Aguardar é uma decisão técnica válida.`;
+  }
+
+  return {
+    coin, tipo, acao, price, chg24, rsi, ma9, ma21, bb,
+    macd, volTrend, evidencias, inds, confianca, explicacao,
+    hora: new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+  };
+}
+
+// ══════════════════════════════════════════════════════════
+//  RENDERIZAR ALERTAS
+// ══════════════════════════════════════════════════════════
+async function loadAlertas(){
+  const wrap=document.getElementById('alertasWrap');
+  wrap.innerHTML='<div class="loading"><div class="spinner"></div>Calculando RSI, MACD, Bollinger, Médias Móveis...</div>';
+
+  const resultados=[];
+  await Promise.all(COINS.map(async coin=>{
+    try{
+      const [candles,ticker]=await Promise.all([getKlines(coin.pair),getTicker(coin.pair)]);
+      const sinal=gerarSinal(coin,candles,ticker);
+      if(sinal) resultados.push(sinal);
+    }catch(e){}
+  }));
+
+  // Ordenar: compra e venda primeiro, por confiança
+  resultados.sort((a,b)=>{
+    const order={buy:0,sell:1,hold:2};
+    if(order[a.tipo]!==order[b.tipo]) return order[a.tipo]-order[b.tipo];
+    return b.confianca-a.confianca;
+  });
+
+  const badge=document.getElementById('alertCount');
+  const sinaisFortes=resultados.filter(r=>r.tipo!=='hold').length;
+  if(sinaisFortes>0){badge.style.display='inline';badge.textContent=sinaisFortes;}
+  else{badge.style.display='none';}
+
+  if(resultados.length===0){
+    wrap.innerHTML=`<div class="warn-box">Nenhum sinal técnico forte encontrado neste momento. O mercado está neutro — aguardar é a posição correta.</div>`;
+    return;
+  }
+
+  wrap.innerHTML=resultados.map(s=>{
+    const indsHtml=s.inds.map(i=>`<span class="ind ${i.c}">${i.l}</span>`).join('');
+    const evHtml=s.evidencias.map(e=>`<li style="margin-bottom:4px">${e}</li>`).join('');
+    const priceStr=s.price>1?'$'+s.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+s.price.toFixed(6);
+    const chgColor=s.chg24>=0?'var(--green-b)':'var(--red-b)';
+    const confiancaColor=s.confianca>=70?'var(--green-b)':s.confianca>=55?'var(--gold-b)':'var(--red-b)';
+    return `
+    <div class="alert-card ${s.tipo}">
+      <div class="alert-top">
+        <span class="alert-sym">${s.coin.sym}</span>
+        <span class="action-pill">${s.acao}</span>
+        <span class="alert-name">${s.coin.name}</span>
+        <span class="alert-price" style="margin-left:auto">
+          ${priceStr} &nbsp;<span style="color:${chgColor}">${s.chg24>=0?'+':''}${s.chg24.toFixed(2)}%</span>
+        </span>
+      </div>
+      <div class="indicators">${indsHtml}</div>
+      <div class="alert-explanation">${s.explicacao}</div>
+      <div class="why-box">
+        <b>Evidências técnicas objetivas:</b>
+        <ul style="margin-top:5px;padding-left:16px;font-size:0.73rem;color:var(--muted2);line-height:1.7">${evHtml}</ul>
+      </div>
+      <div class="alert-foot">
+        <span class="alert-time">⏱ ${s.hora} · intervalo 15min</span>
+        <span class="confianca" style="color:${confiancaColor}">Confiança técnica: ${s.confianca}%</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  TICKER STRIP
+// ══════════════════════════════════════════════════════════
+async function loadTicker(){
+  try{
+    const results=await Promise.all(COINS.map(c=>getTicker(c.pair)));
+    const items=COINS.map((coin,i)=>{
+      const t=results[i];
+      const price=parseFloat(t.lastPrice);
+      const chg=parseFloat(t.priceChangePercent);
+      const cls=chg>=0?'up':'dn';
+      const priceStr=price>1?'$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+price.toFixed(5);
+      return `<div class="ticker-item"><span class="t-sym">${coin.sym}</span><span class="t-price">${priceStr}</span><span class="t-chg ${cls}">${chg>=0?'+':''}${chg.toFixed(2)}%</span></div>`;
+    }).join('');
+    // duplicate for seamless loop
+    const inner=document.getElementById('tickerInner');
+    inner.innerHTML=items+items;
+
+    // Sidebar market
+    const sm=document.getElementById('sidebarMarket');
+    sm.innerHTML='<div class="nav-label" style="padding-left:8px">Mercado agora</div>'+
+      COINS.slice(0,8).map((coin,i)=>{
+        const t=results[i];
+        const price=parseFloat(t.lastPrice);
+        const chg=parseFloat(t.priceChangePercent);
+        const cls=chg>=0?'up':'dn';
+        const priceStr=price>1?'$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+price.toFixed(5);
+        return `<div class="sm-item"><span class="sm-sym">${coin.sym}</span><div class="sm-right"><div class="sm-price">${priceStr}</div><div class="sm-chg ${cls}">${chg>=0?'+':''}${chg.toFixed(2)}%</div></div></div>`;
+      }).join('');
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════════
+//  FEAR & GREED
+// ══════════════════════════════════════════════════════════
+let fngLoaded=false;
+async function loadFNG(){
+  if(fngLoaded) return;
+  const wrap=document.getElementById('fngWrap');
+  try{
+    const r=await fetch('https://api.alternative.me/fng/?limit=7&format=json');
+    const d=await r.json();
+    const latest=d.data[0];
+    const val=parseInt(latest.value);
+    const label=latest.value_classification;
+    const history=d.data.slice(0,7);
+
+    let color='var(--green-b)';
+    if(val<25) color='var(--red-b)';
+    else if(val<45) color='var(--amber)';
+    else if(val<55) color='var(--gold-b)';
+    else if(val<75) color='var(--green-b)';
+    else color='var(--red-b)';
+
+    let teach='';
+    if(val<25) teach='<b>O que isso significa para você?</b> Quando o índice cai abaixo de 25, o mercado está em pânico. Historicamente, grandes investidores compram nesses momentos — "seja ganancioso quando os outros têm medo" (Warren Buffett). Não significa comprar cegamente — confirme com RSI e volume.';
+    else if(val<45) teach='<b>O que isso significa para você?</b> Mercado cauteloso. As pessoas estão com medo de perder dinheiro. Isso cria oportunidades, mas exige paciência. Observe os sinais técnicos antes de agir.';
+    else if(val<55) teach='<b>O que isso significa para você?</b> Equilíbrio. O mercado está neutro — nem eufórico, nem em pânico. Bom momento para observar e esperar sinais mais claros.';
+    else if(val<75) teach='<b>O que isso significa para você?</b> Otimismo crescente. O mercado está confiante. Mantenha sua estratégia, mas não entre em posições por impulso — o risco de correção cresce.';
+    else teach='<b>O que isso significa para você?</b> Euforia — índice acima de 75. Historicamente, mercados nesse nível tendem a corrigir. Cuidado com compras no topo. Proteja seus ganhos com stop loss.';
+
+    const histHtml=history.map(h=>{
+      const v=parseInt(h.value);
+      const date=new Date(h.timestamp*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+      const c=v<25?'var(--red-b)':v<45?'var(--amber)':v<55?'var(--gold-b)':v<75?'var(--green-b)':'var(--red-b)';
+      return `<div class="sb-item"><span class="sb-label">${date}</span><span class="sb-val" style="color:${c}">${v} · ${h.value_classification}</span></div>`;
+    }).join('');
+
+    document.getElementById('sbFng').textContent=val+' · '+label;
+
+    wrap.innerHTML=`
+    <div class="fng-block">
+      <div class="fng-num" style="color:${color}">${val}</div>
+      <div class="fng-right">
+        <div class="fng-label" style="color:${color}">${label}</div>
+        <div class="fng-bar-wrap"><div class="fng-cursor" style="left:${val}%"></div></div>
+        <div class="fng-desc">0 = Pânico extremo · 100 = Euforia extrema</div>
+        <div class="fng-teach">${teach}</div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:16px"><span class="sec-title" style="font-size:0.9rem">Últimos 7 dias</span></div>
+    <div class="status-bar">${histHtml}</div>`;
+    fngLoaded=true;
+  }catch(e){
+    wrap.innerHTML=`<div class="error-box">Erro ao carregar Fear & Greed: ${e.message}</div>`;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  NOTÍCIAS — RSS PÚBLICO (via AllOrigins proxy)
+// ══════════════════════════════════════════════════════════
+let noticiasLoaded=false;
+async function loadNoticias(){
+  if(noticiasLoaded) return;
+  const wrap=document.getElementById('noticiasWrap');
+  wrap.innerHTML='<div class="loading"><div class="spinner"></div>Buscando notícias...</div>';
+
+  const feeds=[
+    {url:'https://cointelegraph.com/rss',     source:'CoinTelegraph', cls:'ns-cointelegraph'},
+    {url:'https://www.coindesk.com/arc/outboundfeeds/rss/', source:'CoinDesk',cls:'ns-coindesk'},
+    {url:'https://decrypt.co/feed',           source:'Decrypt',      cls:'ns-decrypt'},
+    {url:'https://feeds.feedburner.com/CoinDesk', source:'CoinDesk', cls:'ns-coindesk'},
+  ];
+
+  const allItems=[];
+
+  await Promise.all(feeds.map(async feed=>{
+    try{
+      const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(feed.url)}`;
+      const r=await fetch(proxy);
+      const d=await r.json();
+      const parser=new DOMParser();
+      const xml=parser.parseFromString(d.contents,'text/xml');
+      const items=xml.querySelectorAll('item');
+      items.forEach((item,i)=>{
+        if(i>4) return;
+        const title=item.querySelector('title')?.textContent||'';
+        const link=item.querySelector('link')?.textContent||item.querySelector('guid')?.textContent||'#';
+        const desc=(item.querySelector('description')?.textContent||'').replace(/<[^>]+>/g,'').slice(0,150);
+        const pubDate=item.querySelector('pubDate')?.textContent||'';
+        const date=pubDate?new Date(pubDate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+
+        // Análise de impacto simples
+        const txt=(title+desc).toLowerCase();
+        let impact='neu', impactLabel='NEUTRO';
+        const bullWords=['surge','high','rally','bull','gains','grows','rises','record','adoption','institutional'];
+        const bearWords=['crash','drop','falls','hack','ban','fraud','sell','bear','decline','investigation'];
+        if(bullWords.some(w=>txt.includes(w))){impact='bull';impactLabel='ALTA';}
+        else if(bearWords.some(w=>txt.includes(w))){impact='bear';impactLabel='BAIXA';}
+
+        allItems.push({title,link,desc,date,source:feed.source,cls:feed.cls,impact,impactLabel});
+      });
+    }catch(e){}
+  }));
+
+  if(allItems.length===0){
+    // Fallback: CryptoPanic API pública
+    try{
+      const r=await fetch('https://cryptopanic.com/api/v1/posts/?auth_token=public&public=true&currencies=BTC,ETH,SOL');
+      const d=await r.json();
+      if(d.results){
+        d.results.slice(0,10).forEach(item=>{
+          allItems.push({
+            title:item.title,
+            link:item.url||'#',
+            desc:'',
+            date:new Date(item.published_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),
+            source:'CryptoPanic',
+            cls:'ns-default',
+            impact:'neu',
+            impactLabel:'NEUTRO'
+          });
+        });
+      }
+    }catch(e){}
+  }
+
+  if(allItems.length===0){
+    wrap.innerHTML=`<div class="warn-box">Não foi possível carregar notícias agora. Tente atualizar em alguns minutos.</div>
+    <div class="card" style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px 16px;font-size:0.78rem;color:var(--muted);line-height:1.7">
+      Fontes que você pode acessar diretamente:<br>
+      <a href="https://cointelegraph.com" target="_blank" style="color:var(--blue-b)">CoinTelegraph</a> ·
+      <a href="https://coindesk.com" target="_blank" style="color:var(--blue-b)">CoinDesk</a> ·
+      <a href="https://decrypt.co" target="_blank" style="color:var(--blue-b)">Decrypt</a> ·
+      <a href="https://cryptopanic.com" target="_blank" style="color:var(--blue-b)">CryptoPanic</a>
+    </div>`;
+    return;
+  }
+
+  wrap.innerHTML=allItems.map(n=>`
+  <div class="news-card" onclick="window.open('${n.link}','_blank')">
+    <span class="news-source ${n.cls}">${n.source}</span>
+    <div class="news-body">
+      <div class="news-title">${n.title}</div>
+      ${n.desc?`<div class="news-desc">${n.desc}...</div>`:''}
+      <div style="display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap">
+        <span class="news-impact ni-${n.impact}">📊 ${n.impactLabel}</span>
+        ${n.date?`<span class="news-date">${n.date}</span>`:''}
+      </div>
+    </div>
+  </div>`).join('');
+  noticiasLoaded=true;
+}
+
+// ══════════════════════════════════════════════════════════
+//  MENTOR — LÓGICA LOCAL (sem API key)
+// ══════════════════════════════════════════════════════════
+async function loadMentor(dom, fngVal){
+  const wrap=document.getElementById('mentorWrap');
+  const now=new Date();
+  const hora=now.getHours();
+  const inW=hora>=HORA_INICIO && hora<HORA_FIM;
+  const pad=n=>String(n).padStart(2,'0');
+  const horaStr=`${pad(hora)}:${pad(now.getMinutes())}`;
+
+  let msg='',detalhe='';
+
+  const fng=parseInt(fngVal)||50;
+
+  if(!inW){
+    msg=`⚡ Fora da janela de trade (${HORA_INICIO}h–${HORA_FIM}h). Mercado segue movendo, mas <strong>não é o momento de entrar em posições novas</strong>.`;
+    detalhe=`Use esse tempo para revisar suas posições abertas, estudar os gráficos e entender os sinais que apareceram durante o dia. Decisões bem estudadas superam decisões rápidas.`;
+  } else if(fng<25){
+    msg=`🔴 Fear & Greed em <strong>${fng} — Pânico extremo</strong>. O mercado está com medo. Historicamente, esses momentos precedem recuperações — mas exigem confirmação técnica antes de qualquer entrada.`;
+    detalhe=`Verifique os sinais técnicos abaixo. Procure: RSI abaixo de 30, preço tocando Bollinger inferior, volume crescente. Se 3 indicadores confirmarem, a probabilidade de reversão aumenta significativamente.`;
+  } else if(fng>75){
+    msg=`🟡 Fear & Greed em <strong>${fng} — Euforia</strong>. Todo mundo está comprando. Esse é exatamente o momento em que traders experientes <strong>começam a reduzir exposição</strong>, não a aumentar.`;
+    detalhe=`Mercados em euforia podem continuar subindo — mas o risco de correção abrupta cresce. Proteja suas posições com stop loss. Não entre em novas posições por impulso de ver todo mundo ganhando.`;
+  } else if(fng<45){
+    msg=`🟠 Fear & Greed em <strong>${fng} — Cautela</strong>. O mercado está hesitante. Esse é um bom momento para analisar, não para agir por impulso.`;
+    detalhe=`Observe os sinais técnicos individuais de cada moeda. Cautela do mercado pode criar oportunidades pontuais — mas exige confirmação em pelo menos 3 indicadores antes de entrar.`;
+  } else {
+    msg=`🟢 Mercado em zona neutra. Fear & Greed: <strong>${fng}</strong>. BTC Dominância: <strong>${dom}</strong>. Condições estáveis para seguir sua estratégia.`;
+    detalhe=`Sem extremos de medo ou euforia — o mercado está em equilíbrio. Siga seu plano de trade. Não deixe o silêncio te fazer agir por tédio.`;
+  }
+
+  wrap.innerHTML=`
+  <div class="mentor-hero">
+    <div class="mentor-tag">🧠 Seu Mentor — ${horaStr} · Baseado em dados reais</div>
+    <div class="mentor-msg">${msg}</div>
+    <div class="mentor-msg" style="margin-top:8px;font-size:0.82rem;color:var(--muted2)">${detalhe}</div>
+    <div class="mentor-footer">
+      <span class="mentor-stat">BTC Dom. <b id="mDom">${dom}</b></span>
+      <span class="mentor-stat">F&G <b id="mFng">${fng}</b></span>
+      <span class="mentor-stat">Janela <b>${inW?'✅ ABERTA':'⛔ FECHADA'}</b></span>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+//  GLOBAL DATA (CoinGecko — sem key)
+// ══════════════════════════════════════════════════════════
+async function getGlobalData(){
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/global');
+    const d=await r.json();
+    const dom=(d.data.market_cap_percentage.btc||0).toFixed(1)+'%';
+    document.getElementById('sbDom').textContent=dom;
+    return dom;
+  }catch(e){return 'N/A';}
+}
+
+async function getFNG(){
+  try{
+    const r=await fetch('https://api.alternative.me/fng/?limit=1&format=json');
+    const d=await r.json();
+    return d.data[0].value;
+  }catch(e){return '50';}
+}
+
+// ══════════════════════════════════════════════════════════
+//  VELAS
+// ══════════════════════════════════════════════════════════
+const VELAS=[
+  {
+    nome:'Martelo',sinal:'COMPRAR',cor:'cp-buy',
+    svg:`<svg width="36" height="72"><line x1="18" y1="5" x2="18" y2="18" stroke="#26c76b" stroke-width="2.5"/><rect x="9" y="18" width="18" height="14" rx="1.5" fill="#26c76b"/><line x1="18" y1="32" x2="18" y2="67" stroke="#26c76b" stroke-width="2.5"/></svg>`,
+    desc:'Corpo pequeno no topo com sombra longa abaixo. O preço caiu muito durante o período mas fechou perto da abertura.',
+    tip:'<b>Legado:</b> Após uma queda, essa vela mostra que os compradores reagiram com força. Os vendedores tentaram puxar o preço pra baixo mas perderam o controle. <b>Sinal de reversão de alta.</b>'
+  },
+  {
+    nome:'Estrela Cadente',sinal:'VENDER',cor:'cp-sell',
+    svg:`<svg width="36" height="72"><line x1="18" y1="5" x2="18" y2="44" stroke="#e84040" stroke-width="2.5"/><rect x="9" y="44" width="18" height="14" rx="1.5" fill="#e84040"/><line x1="18" y1="58" x2="18" y2="67" stroke="#e84040" stroke-width="2.5"/></svg>`,
+    desc:'Sombra longa acima, corpo pequeno embaixo. O preço tentou subir muito mas fechou perto de onde abriu.',
+    tip:'<b>Legado:</b> Os compradores tentaram empurrar o preço pra cima — mas os vendedores dominaram e derrubaram tudo. Quando aparece após uma alta, é um aviso claro. <b>Sinal de reversão de baixa.</b>'
+  },
+  {
+    nome:'Doji',sinal:'AGUARDAR',cor:'cp-hold',
+    svg:`<svg width="36" height="72"><line x1="18" y1="5" x2="18" y2="34" stroke="#e0a93a" stroke-width="2.5"/><rect x="5" y="34" width="26" height="3" rx="1.5" fill="#e0a93a"/><line x1="18" y1="37" x2="18" y2="67" stroke="#e0a93a" stroke-width="2.5"/></svg>`,
+    desc:'Abertura e fechamento quase idênticos. Sombras longas dos dois lados. Empate perfeito entre compradores e vendedores.',
+    tip:'<b>Legado:</b> O mercado não sabe pra onde ir. Ninguém ganhou esse round. <b>Nunca tome decisão em cima de um Doji</b> — espere a próxima vela revelar a direção.'
+  },
+  {
+    nome:'Vela Verde Forte',sinal:'COMPRAR',cor:'cp-buy',
+    svg:`<svg width="36" height="72"><line x1="18" y1="5" x2="18" y2="13" stroke="#26c76b" stroke-width="2.5"/><rect x="9" y="13" width="18" height="50" rx="1.5" fill="#26c76b"/><line x1="18" y1="63" x2="18" y2="67" stroke="#26c76b" stroke-width="2.5"/></svg>`,
+    desc:'Corpo verde grande, sombras pequenas. Compradores dominaram do início ao fim sem resistência real.',
+    tip:'<b>Legado:</b> Momentum forte de alta. O preço abriu, subiu e fechou lá em cima — praticamente sem recuar. <b>Tendência confirmada. Segurar posição ou entrar com stop curto.</b>'
+  },
+  {
+    nome:'Vela Vermelha Forte',sinal:'VENDER',cor:'cp-sell',
+    svg:`<svg width="36" height="72"><line x1="18" y1="5" x2="18" y2="9" stroke="#e84040" stroke-width="2.5"/><rect x="9" y="9" width="18" height="50" rx="1.5" fill="#e84040"/><line x1="18" y1="59" x2="18" y2="67" stroke="#e84040" stroke-width="2.5"/></svg>`,
+    desc:'Corpo vermelho grande, sombras pequenas. Vendedores dominaram o período inteiro.',
+    tip:'<b>Legado:</b> Não pegue a faca caindo. Entrar numa vela vermelha forte esperando recuperação é um dos erros mais comuns de iniciantes. <b>Espere estabilizar. Proteção primeiro.</b>'
+  },
+  {
+    nome:'Engolfo de Alta',sinal:'COMPRAR',cor:'cp-buy',
+    svg:`<svg width="36" height="72"><rect x="12" y="23" width="12" height="20" rx="1" fill="#e84040" opacity="0.7"/><rect x="7" y="12" width="22" height="48" rx="1.5" fill="#26c76b"/></svg>`,
+    desc:'Uma vela verde grande "engole" completamente a vela vermelha anterior. Os compradores reverteram toda a queda.',
+    tip:'<b>Legado:</b> Um dos padrões mais estudados da análise técnica. Favorito de traders experientes porque é objetivo — ou engoliu ou não engoliu. <b>Combinado com RSI baixo: sinal muito forte.</b>'
+  },
+];
+
+function renderVelas(){
+  const w=document.getElementById('velaWrap');
+  if(w.children.length>0) return;
+  w.innerHTML=VELAS.map(v=>`
+  <div class="candle-card">
+    <div class="candle-svg">${v.svg}</div>
+    <div class="c-name">${v.nome}</div>
+    <span class="c-pill ${v.cor}">${v.sinal}</span>
+    <div class="c-desc">${v.desc}</div>
+    <div class="c-tip">${v.tip}</div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  INDICADORES TÉCNICOS — EXPLICADOS
+// ══════════════════════════════════════════════════════════
+const INDICADORES=[
+  {
+    nome:'RSI — Índice de Força Relativa',
+    desc:'O RSI mede a velocidade e a magnitude das mudanças de preço numa escala de 0 a 100. Foi criado por J. Welles Wilder em 1978 e continua sendo um dos indicadores mais usados no mundo.',
+    como:'<b>Como ler:</b> Abaixo de 30 = ativo muito vendido (possível compra). Acima de 70 = ativo muito comprado (possível venda). Entre 40-60 = zona neutra.',
+    ex:'RSI do BTC em 28 após uma queda de 15% → compradores historicamente entram nessa faixa → confirmação técnica para considerar entrada.'
+  },
+  {
+    nome:'Médias Móveis (MA9 e MA21)',
+    desc:'A Média Móvel calcula o preço médio dos últimos N períodos. MA9 = média dos últimos 9 candles. MA21 = média dos últimos 21 candles. Suaviza o "ruído" do mercado.',
+    como:'<b>Como ler:</b> Quando MA9 cruza acima de MA21 = tendência de alta se formando. Quando MA9 cruza abaixo de MA21 = tendência de baixa. O preço acima da MA50 = contexto positivo de longo prazo.',
+    ex:'MA9 cruzando acima de MA21 no ETH, com preço acima da MA50 → "Golden Cross" de curto prazo → confluência positiva.'
+  },
+  {
+    nome:'MACD — Convergência/Divergência',
+    desc:'O MACD é a diferença entre duas médias exponenciais (EMA12 e EMA26). Mostra quando a força do movimento está aumentando ou diminuindo — antes que o preço revele isso sozinho.',
+    como:'<b>Como ler:</b> MACD positivo (acima de zero) = momento de alta. MACD negativo = momento de baixa. Cruzamento do MACD com a linha de sinal = possível mudança de tendência.',
+    ex:'MACD cruzando de negativo para positivo no SOL enquanto RSI sai de 32 → dois indicadores confirmando reversão → sinal mais confiável.'
+  },
+  {
+    nome:'Bandas de Bollinger',
+    desc:'Criadas por John Bollinger, mostram 3 linhas: a média móvel de 20 períodos (linha do meio) e duas bandas a 2 desvios padrão acima e abaixo. Medem a volatilidade estatística do preço.',
+    como:'<b>Como ler:</b> Preço tocando a banda inferior = zona de suporte estatístico. Preço tocando a banda superior = zona de resistência. Bandas se contraindo = grande movimento se aproximando.',
+    ex:'BTC toca a banda inferior de Bollinger com RSI em 29 → dois indicadores independentes convergindo para o mesmo suporte → probabilidade de reversão aumenta.'
+  },
+  {
+    nome:'Volume',
+    desc:'Volume é a quantidade de contratos ou moedas negociados em um período. É o indicador mais honesto do mercado — você pode falsificar o preço, mas é difícil falsificar o volume sustentado.',
+    como:'<b>Como ler:</b> Alta com volume crescente = movimento confiável. Alta com volume decrescente = movimento fraco, possível armadilha. Volume explodindo em reversão = sinal de força real.',
+    ex:'SOL subindo 8% mas volume 40% abaixo da média → movimento suspeito, possível "pump" sem suporte real → evitar entrada.'
+  },
+  {
+    nome:'Suporte e Resistência',
+    desc:'Suporte é um nível de preço onde historicamente os compradores aparecem e impedem quedas. Resistência é onde os vendedores aparecem e impedem altas. São os "pisos" e "tetos" naturais do mercado.',
+    como:'<b>Como ler:</b> Preço se aproximando de suporte testado 3+ vezes = oportunidade potencial. Suporte rompido = torna-se resistência (inversão de papéis). Resistência rompida com volume = breakout real.',
+    ex:'BTC tem suporte em $80.000 testado 4 vezes → no quinto teste com RSI baixo → entrada com stop abaixo de $78.000.'
+  },
+];
+
+function renderIndicadores(){
+  const w=document.getElementById('indicadoresWrap');
+  if(w.children.length>0) return;
+  w.innerHTML=INDICADORES.map(ind=>`
+  <div class="ind-explain">
+    <div class="ie-title">${ind.nome}</div>
+    <div class="ie-body">${ind.desc}<br><br>${ind.como}</div>
+    <div class="ie-example">📌 <b>Exemplo real:</b> ${ind.ex}</div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  GLOSSÁRIO
+// ══════════════════════════════════════════════════════════
+const GLOSSARIO=[
+  {t:'RSI',d:'Índice de Força Relativa — mede se uma moeda foi comprada ou vendida em excesso. Escala de 0 a 100.',e:'RSI < 30 = vendida demais. RSI > 70 = comprada demais.'},
+  {t:'Suporte',d:'Nível de preço onde os compradores historicamente aparecem e sustentam o preço, impedindo queda.',e:'É como o fundo de um copo — o preço "bate" ali e volta.'},
+  {t:'Resistência',d:'Nível de preço onde os vendedores historicamente aparecem e travam a subida.',e:'É o teto. Quando o preço rompe a resistência com volume, muda de patamar.'},
+  {t:'Média Móvel',d:'Média do preço dos últimos N períodos. Suaviza oscilações e revela a tendência real.',e:'MA9 cruzando acima da MA21 = tendência de curto prazo virando positiva.'},
+  {t:'Bollinger Bands',d:'3 linhas: média de 20 períodos + 2 bandas de desvio padrão. Mostra volatilidade estatística.',e:'Preço na banda inferior = zona de suporte estatístico historicamente confiável.'},
+  {t:'MACD',d:'Diferença entre EMA12 e EMA26. Mede o momentum — a força do movimento, não só a direção.',e:'MACD cruzando de negativo para positivo = momentum virando pra alta.'},
+  {t:'Volume',d:'Quantidade negociada em um período. Alta com volume crescente = movimento sólido e confiável.',e:'Alta sem volume = armadilha. O volume confirma ou nega o movimento de preço.'},
+  {t:'Stop Loss',d:'Ordem automática de venda se o preço cair ao seu limite máximo de perda pré-definido.',e:'Comprei BTC a $90k, stop em $86k = proteção contra perdas maiores que 4%.'},
+  {t:'Dominância BTC',d:'Percentual do Bitcoin no total de capitalização de todo o mercado cripto.',e:'Dom. BTC > 55% = capital concentrado em Bitcoin. Altcoins tendem a sofrer mais.'},
+  {t:'Fear & Greed',d:'Índice de sentimento do mercado: 0 = pânico extremo, 100 = euforia extrema.',e:'< 20 = oportunidade histórica. > 80 = cuidado com entradas novas.'},
+  {t:'Candlestick',d:'Representação gráfica de 4 preços: abertura, fechamento, máxima e mínima de um período.',e:'Cada vela japonesa conta uma história completa do que aconteceu naquele período.'},
+  {t:'HODL',d:'Estratégia de segurar a moeda independente das oscilações. Originalmente um erro de digitação de "hold".',e:'Para longo prazo em projetos sólidos. Não se aplica a trades especulativos.'},
+  {t:'Liquidação',d:'Quando uma posição alavancada é fechada automaticamente por falta de garantia. Prejuízo total.',e:'Evitável com stop loss adequado e sem uso excessivo de alavancagem.'},
+  {t:'On-chain',d:'Dados diretamente da blockchain — imutáveis, verificáveis por qualquer pessoa.',e:'Movimentos de baleias on-chain são mais confiáveis que qualquer rumor ou notícia.'},
+];
+
+function renderGlossario(){
+  const w=document.getElementById('glossWrap');
+  if(w.children.length>0) return;
+  w.innerHTML=GLOSSARIO.map(g=>`
+  <div class="g-card">
+    <div class="g-term">${g.t}</div>
+    <div class="g-def">${g.d}</div>
+    <div class="g-example">→ ${g.e}</div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  TELEGRAM CONFIG
+// ══════════════════════════════════════════════════════════
+function salvarTelegram(){
+  const token=document.getElementById('tgToken').value.trim();
+  const chatId=document.getElementById('tgChatId').value.trim();
+  if(!token||!chatId){alert('Preencha o Token e o Chat ID.');return;}
+  localStorage.setItem('tg_token',token);
+  localStorage.setItem('tg_chatid',chatId);
+  document.getElementById('tgOk').style.display='block';
+}
+
+// ══════════════════════════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════════════════════════
+function startCountdown(){
+  if(countdownTimer) clearInterval(countdownTimer);
+  const end=Date.now()+15*60*1000;
+  countdownTimer=setInterval(()=>{
+    const rem=Math.max(0,end-Date.now());
+    const m=Math.floor(rem/60000);
+    const s=Math.floor((rem%60000)/1000);
+    document.getElementById('nextUpdate').textContent=
+      `Próxima atualização automática em ${m}m ${String(s).padStart(2,'0')}s`;
+    if(rem<=0){clearInterval(countdownTimer);iniciar(true);}
+  },1000);
+}
+
+// ══════════════════════════════════════════════════════════
+//  INICIAR
+// ══════════════════════════════════════════════════════════
+async function iniciar(force=false){
+  const btn=document.getElementById('refreshBtn');
+  const mb=document.getElementById('mainRefreshBtn');
+  btn.disabled=true;
+  mb.disabled=true;
+  btn.textContent='⏳';
+  document.getElementById('liveText').textContent='CARREGANDO';
+
+  try{
+    const [dom,fngVal]=await Promise.all([getGlobalData(),getFNG()]);
+    document.getElementById('sbFng').textContent=fngVal;
+    await loadMentor(dom,fngVal);
+    loadTicker();
+    loadAlertas();
+    noticiasLoaded=false; // resetar cache de notícias
+    fngLoaded=false;
+
+    const agora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('sbUpdate').textContent=agora;
+    document.getElementById('liveText').textContent='AO VIVO';
+    document.getElementById('liveBadge').className='live-dot ok';
+
+    startCountdown();
+  }catch(e){
+    document.getElementById('liveText').textContent='ERRO';
+    document.getElementById('liveBadge').className='live-dot err';
+  }
+
+  btn.disabled=false;
+  mb.disabled=false;
+  btn.textContent='↺ Atualizar';
+}
+
+iniciar();
+</script>
+</body>
+</html>
