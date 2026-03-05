@@ -252,6 +252,43 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
   .bn-dot.show{display:block;}
   .bn-sep{width:1px;background:var(--border);margin:10px 0;}
 }
+
+/* ── CARTEIRA ── */
+.carteira-hero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:18px;}
+@media(max-width:680px){.carteira-hero{grid-template-columns:1fr 1fr;}}
+.ch-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
+.ch-label{font-size:0.56rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.ch-val{font-family:var(--mono);font-size:1.3rem;font-weight:700;}
+.ch-sub{font-size:0.63rem;color:var(--muted);margin-top:2px;}
+.holdings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+@media(max-width:520px){.holdings-grid{grid-template-columns:1fr;}}
+.holding-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.hc-top{display:flex;justify-content:space-between;align-items:center;}
+.hc-sym{font-family:var(--mono);font-weight:700;font-size:0.85rem;color:var(--gold-b);}
+.hc-pnl{font-family:var(--mono);font-size:0.75rem;font-weight:600;}
+.hc-row{display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);}
+.hc-val{color:var(--text);font-family:var(--mono);}
+/* chart */
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:18px;}
+.chart-title{font-size:0.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.chart-svg-wrap{width:100%;overflow-x:auto;}
+/* trade input */
+.trade-box{margin-top:12px;padding:12px 14px;background:rgba(0,0,0,0.25);border-radius:var(--r);border:1px solid var(--border);}
+.trade-box-title{font-size:0.63rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.trade-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.trade-input{background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:0.82rem;padding:6px 10px;width:130px;outline:none;}
+.trade-input:focus{border-color:var(--gold);}
+.trade-btn{padding:7px 14px;border-radius:4px;font-size:0.73rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;letter-spacing:0.5px;}
+.trade-btn.buy{background:var(--green-b);color:#fff;}
+.trade-btn.sell{background:var(--red-b);color:#fff;}
+.trade-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.trade-hint{font-size:0.65rem;color:var(--muted);width:100%;}
+.trade-feedback{font-size:0.72rem;padding:5px 0;font-weight:600;}
+.trade-feedback.ok{color:var(--green-b);}
+.trade-feedback.err{color:var(--red-b);}
+/* reset btn */
+.btn-danger{border-color:var(--red-b);color:var(--red-b);}
+.btn-danger:hover{background:var(--red-dim);}
 </style>
 </head>
 <body>
@@ -286,6 +323,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
     <button class="nav-item active" onclick="showPanel('sinais',this)"><span class="nav-icon">🔔</span>Sinais Técnicos<span class="nav-badge" id="sinalBadge" style="display:none">!</span></button>
     <button class="nav-item" onclick="showPanel('mercado',this)"><span class="nav-icon">📈</span>Mercado Ao Vivo</button>
     <button class="nav-item" onclick="showPanel('fng',this)"><span class="nav-icon">😰</span>Fear &amp; Greed</button>
+    <div class="nav-section-label" style="margin-top:6px">Simulador</div>
+    <button class="nav-item" onclick="showPanel('carteira',this)"><span class="nav-icon">💼</span>Minha Carteira<span class="nav-badge" id="carteiraBadge" style="display:none">$</span></button>
     <div class="nav-section-label" style="margin-top:6px">Contexto</div>
     <button class="nav-item" onclick="showPanel('noticias',this)"><span class="nav-icon">🌍</span>Notícias do Mundo</button>
     <div class="nav-section-label" style="margin-top:6px">Aprender</div>
@@ -321,6 +360,24 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
       <div id="mentorWrap"><div class="loading-box"><div class="spinner"></div>Analisando mercado...</div></div>
       <div id="sinaisWrap"><div class="loading-box"><div class="spinner"></div>Calculando indicadores...</div></div>
       <div class="countdown-bar" id="countdown"></div>
+    </div>
+
+
+    <!-- CARTEIRA -->
+    <div class="panel" id="panel-carteira">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">💼 Minha Carteira — Simulador</div>
+          <div class="sec-sub">Operações com dinheiro fictício · saldo salvo no seu navegador</div>
+        </div>
+        <div class="sec-actions">
+          <button class="btn" onclick="exportarHistorico()">⬇ Exportar</button>
+          <button class="btn btn-danger" onclick="resetarCarteira()">↺ Resetar</button>
+        </div>
+      </div>
+      <div id="carteiraWrap">
+        <div class="loading-box"><div class="spinner"></div>Carregando carteira...</div>
+      </div>
     </div>
 
     <!-- MERCADO -->
@@ -590,6 +647,7 @@ function renderSignal(s) {
         <span class="sig-time">${new Date().toLocaleTimeString('pt-BR')} · velas 15min · Binance</span>
         <span class="sig-conf ${confCls}">${confLabel}</span>
       </div>
+      ${s.action !== 'AGUARDAR' ? renderTradeBox(s) : ''}
     </div>
   </div>`;
 }
@@ -643,7 +701,7 @@ async function loadMercado() {
   try {
     const tickers=await Promise.all(COINS.map(c=>getTicker(c.pair)));
     const tickerMap={BTCUSDT:'tk-btc',ETHUSDT:'tk-eth',SOLUSDT:'tk-sol',XRPUSDT:'tk-xrp'};
-    tickers.forEach((t,i)=>{
+    tickers.forEach((t,i)=>{ livePrices[COINS[i].sym]=+t.lastPrice;
       const id=tickerMap[COINS[i].pair];
       if(id){const el=document.getElementById(id);const c=+t.priceChangePercent;el.textContent=fmt(+t.lastPrice);el.className=`tick-price ${c>=0?'up':'dn'}`;}
     });
@@ -887,6 +945,281 @@ function renderCalculos(){
     </div>`).join('');
 }
 
+
+// ═══════════════════════════════════════════════
+//  CARTEIRA — SIMULADOR
+// ═══════════════════════════════════════════════
+const STORAGE_KEY = 'mentor_crypto_portfolio_v1';
+const INITIAL_CASH = 1000;
+
+function loadPortfolio() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { cash: INITIAL_CASH, holdings: {}, history: [{t: Date.now(), v: INITIAL_CASH}], trades: [] };
+}
+
+function savePortfolio(p) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+}
+
+function getPortfolioValue(p, prices) {
+  let total = p.cash;
+  for (const [sym, h] of Object.entries(p.holdings)) {
+    const price = prices[sym] || 0;
+    total += h.qty * price;
+  }
+  return total;
+}
+
+// current live prices cache
+let livePrices = {};
+
+function executeTrade(sym, action, dollars) {
+  const p = loadPortfolio();
+  const price = livePrices[sym];
+  if (!price) return { ok: false, msg: 'Preço não disponível. Aguarde atualização.' };
+
+  dollars = parseFloat(dollars);
+  if (!dollars || dollars <= 0) return { ok: false, msg: 'Digite um valor válido.' };
+
+  if (action === 'COMPRAR') {
+    if (dollars > p.cash) return { ok: false, msg: `Saldo insuficiente. Você tem $${p.cash.toFixed(2)} disponível.` };
+    const qty = dollars / price;
+    p.cash -= dollars;
+    if (!p.holdings[sym]) p.holdings[sym] = { qty: 0, avgPrice: 0, invested: 0 };
+    const h = p.holdings[sym];
+    h.invested = (h.invested || 0) + dollars;
+    h.avgPrice = (h.avgPrice * h.qty + price * qty) / (h.qty + qty);
+    h.qty += qty;
+    p.trades.push({ date: new Date().toLocaleString('pt-BR'), sym, action: 'COMPRA', qty, price, dollars, note: `${sym} a $${price.toFixed(4)}` });
+    const total = getPortfolioValue(p, livePrices);
+    p.history.push({ t: Date.now(), v: total });
+    savePortfolio(p);
+    return { ok: true, msg: `✅ Comprou ${qty.toFixed(6)} ${sym} por $${dollars.toFixed(2)}` };
+  }
+
+  if (action === 'VENDER') {
+    const h = p.holdings[sym];
+    if (!h || h.qty <= 0) return { ok: false, msg: `Você não possui ${sym} na carteira.` };
+    const maxDollars = h.qty * price;
+    if (dollars > maxDollars * 1.001) return { ok: false, msg: `Você tem apenas $${maxDollars.toFixed(2)} em ${sym}.` };
+    const qty = Math.min(dollars / price, h.qty);
+    const received = qty * price;
+    p.cash += received;
+    h.qty -= qty;
+    h.invested = Math.max(0, (h.invested || 0) - dollars);
+    if (h.qty < 0.000001) delete p.holdings[sym];
+    p.trades.push({ date: new Date().toLocaleString('pt-BR'), sym, action: 'VENDA', qty, price, dollars: received, note: `${sym} a $${price.toFixed(4)}` });
+    const total = getPortfolioValue(p, livePrices);
+    p.history.push({ t: Date.now(), v: total });
+    savePortfolio(p);
+    return { ok: true, msg: `✅ Vendeu ${qty.toFixed(6)} ${sym} — recebeu $${received.toFixed(2)}` };
+  }
+  return { ok: false, msg: 'Ação desconhecida.' };
+}
+
+function renderTradeBox(s) {
+  const isBuy = s.action === 'COMPRAR';
+  const btnCls = isBuy ? 'buy' : 'sell';
+  const btnLabel = isBuy ? '💰 Comprar' : '📤 Vender';
+  const sym = s.coin.sym;
+  const p = loadPortfolio();
+  let hint = '';
+  if (isBuy) hint = `Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`;
+  else {
+    const h = p.holdings[sym];
+    const val = h ? (h.qty * (livePrices[sym] || 0)).toFixed(2) : '0.00';
+    hint = `Você tem <b>$${val}</b> em ${sym}`;
+  }
+  return `<div class="trade-box">
+    <div class="trade-box-title">🎮 Simular Operação</div>
+    <div class="trade-row">
+      <input class="trade-input" type="number" min="1" placeholder="Valor em $" id="trade-input-${sym}" onkeydown="if(event.key==='Enter')doTrade('${sym}','${s.action}')">
+      <button class="trade-btn ${btnCls}" onclick="doTrade('${sym}','${s.action}')">${btnLabel}</button>
+    </div>
+    <div class="trade-hint" id="trade-hint-${sym}">${hint}</div>
+    <div class="trade-feedback" id="trade-fb-${sym}"></div>
+  </div>`;
+}
+
+function doTrade(sym, action) {
+  const input = document.getElementById('trade-input-' + sym);
+  const fb = document.getElementById('trade-fb-' + sym);
+  const hint = document.getElementById('trade-hint-' + sym);
+  if (!input) return;
+  const result = executeTrade(sym, action, input.value);
+  fb.textContent = result.msg;
+  fb.className = 'trade-feedback ' + (result.ok ? 'ok' : 'err');
+  if (result.ok) {
+    input.value = '';
+    // refresh hint
+    const p = loadPortfolio();
+    if (action === 'COMPRAR') hint.innerHTML = `Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`;
+    else {
+      const h = p.holdings[sym];
+      const val = h ? (h.qty * (livePrices[sym] || 0)).toFixed(2) : '0.00';
+      hint.innerHTML = `Você tem <b>$${val}</b> em ${sym}`;
+    }
+    // update badge
+    const badge = document.getElementById('carteiraBadge');
+    if (badge) badge.style.display = '';
+    // if carteira panel open, refresh
+    if (document.getElementById('panel-carteira').classList.contains('active')) renderCarteira();
+  }
+}
+
+function renderCarteira() {
+  const wrap = document.getElementById('carteiraWrap');
+  if (!wrap) return;
+  const p = loadPortfolio();
+  const total = getPortfolioValue(p, livePrices);
+  const pnl = total - INITIAL_CASH;
+  const pnlPct = (pnl / INITIAL_CASH * 100);
+  const pnlCls = pnl >= 0 ? 'up' : 'dn';
+  const pnlSign = pnl >= 0 ? '+' : '';
+
+  // Holdings cards
+  let holdHtml = '';
+  const holdings = Object.entries(p.holdings).filter(([,h]) => h.qty > 0.000001);
+  if (holdings.length === 0) {
+    holdHtml = '<div class="info-box">Nenhuma moeda em carteira ainda. Execute suas primeiras operações nos <b>Sinais Técnicos</b>.</div>';
+  } else {
+    holdHtml = '<div class="holdings-grid">' + holdings.map(([sym, h]) => {
+      const price = livePrices[sym] || 0;
+      const value = h.qty * price;
+      const pnlH = value - (h.invested || 0);
+      const pnlHPct = h.invested > 0 ? (pnlH / h.invested * 100) : 0;
+      const cls = pnlH >= 0 ? 'up' : 'dn';
+      const sign = pnlH >= 0 ? '+' : '';
+      return `<div class="holding-card">
+        <div class="hc-top"><span class="hc-sym">${sym}</span><span class="hc-pnl ${cls}">${sign}$${pnlH.toFixed(2)} (${sign}${pnlHPct.toFixed(1)}%)</span></div>
+        <div class="hc-row"><span>Quantidade</span><span class="hc-val">${h.qty.toFixed(6)}</span></div>
+        <div class="hc-row"><span>Preço médio</span><span class="hc-val">$${h.avgPrice.toFixed(4)}</span></div>
+        <div class="hc-row"><span>Valor atual</span><span class="hc-val">$${value.toFixed(2)}</span></div>
+        <div class="hc-row"><span>Investido</span><span class="hc-val">$${(h.invested||0).toFixed(2)}</span></div>
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  // Chart
+  const hist = p.history.slice(-60);
+  const chartHtml = hist.length > 1 ? renderLineChart(hist) : '<div style="color:var(--dim);font-size:0.75rem;padding:20px 0">Faça operações para ver o gráfico.</div>';
+
+  // Trades history (last 10)
+  let tradesHtml = '';
+  if (p.trades.length > 0) {
+    const rows = p.trades.slice().reverse().slice(0, 20).map(t => {
+      const cls = t.action === 'COMPRA' ? 'up' : 'dn';
+      return `<tr>
+        <td style="color:var(--dim);font-size:0.65rem">${t.date}</td>
+        <td><span class="coin-sym">${t.sym}</span></td>
+        <td class="${cls}" style="font-weight:700">${t.action}</td>
+        <td class="mono-val">$${t.dollars.toFixed(2)}</td>
+        <td class="mono-val" style="color:var(--muted)">$${t.price.toFixed(4)}</td>
+      </tr>`;
+    }).join('');
+    tradesHtml = `<div class="sec-title" style="font-size:1rem;margin-bottom:10px">📋 Histórico de Operações</div>
+    <div style="overflow-x:auto"><table class="coin-table"><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th>Valor</th><th>Preço</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  wrap.innerHTML = `
+    <div class="carteira-hero">
+      <div class="ch-card" style="border-left:3px solid var(--gold-b)">
+        <div class="ch-label">💵 Saldo em Dólares</div>
+        <div class="ch-val" style="color:var(--text)">$${p.cash.toFixed(2)}</div>
+        <div class="ch-sub">disponível para operar</div>
+      </div>
+      <div class="ch-card" style="border-left:3px solid var(--blue-b)">
+        <div class="ch-label">📊 Total da Carteira</div>
+        <div class="ch-val">$${total.toFixed(2)}</div>
+        <div class="ch-sub">dinheiro + moedas</div>
+      </div>
+      <div class="ch-card" style="border-left:3px solid ${pnl >= 0 ? 'var(--green-b)' : 'var(--red-b)'}">
+        <div class="ch-label">📈 Resultado Total</div>
+        <div class="ch-val ${pnlCls}">${pnlSign}$${Math.abs(pnl).toFixed(2)}</div>
+        <div class="ch-sub ${pnlCls}">${pnlSign}${pnlPct.toFixed(2)}% desde o início</div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Evolução da Carteira — últimas operações</div>
+      <div class="chart-svg-wrap">${chartHtml}</div>
+    </div>
+    ${holdHtml}
+    ${tradesHtml}
+  `;
+}
+
+function renderLineChart(hist) {
+  const W = 560, H = 140, PAD = { t: 10, r: 10, b: 28, l: 52 };
+  const vals = hist.map(h => h.v);
+  const min = Math.min(...vals) * 0.995;
+  const max = Math.max(...vals) * 1.005;
+  const range = max - min || 1;
+  const iW = W - PAD.l - PAD.r, iH = H - PAD.t - PAD.b;
+  const x = i => PAD.l + (i / (hist.length - 1)) * iW;
+  const y = v => PAD.t + iH - ((v - min) / range) * iH;
+
+  // path
+  const pts = hist.map((h, i) => `${x(i)},${y(h.v)}`).join(' ');
+  const areaBase = PAD.t + iH;
+  const area = `M${x(0)},${areaBase} L${hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' L')} L${x(hist.length-1)},${areaBase} Z`;
+
+  // y-axis labels
+  const steps = 3;
+  const yLabels = Array.from({length: steps+1}, (_,i) => {
+    const v = min + (range * i / steps);
+    const yPos = y(v);
+    return `<text x="${PAD.l - 5}" y="${yPos + 4}" text-anchor="end" fill="#4a6680" font-size="10" font-family="monospace">$${v.toFixed(0)}</text>`;
+  }).join('');
+
+  // x-axis labels (first and last)
+  const fmt2 = t => new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  const xLabels = `
+    <text x="${x(0)}" y="${H - 4}" text-anchor="middle" fill="#4a6680" font-size="9" font-family="monospace">${fmt2(hist[0].t)}</text>
+    <text x="${x(hist.length-1)}" y="${H - 4}" text-anchor="middle" fill="#4a6680" font-size="9" font-family="monospace">${fmt2(hist[hist.length-1].t)}</text>`;
+
+  const lastY = y(vals[vals.length-1]);
+  const color = vals[vals.length-1] >= INITIAL_CASH ? '#27ae60' : '#e74c3c';
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:280px;display:block">
+    <defs>
+      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t + iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${PAD.t + iH}" x2="${PAD.l + iW}" y2="${PAD.t + iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${y(INITIAL_CASH)}" x2="${PAD.l + iW}" y2="${y(INITIAL_CASH)}" stroke="#2a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="${area}" fill="url(#chartGrad)"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(hist.length-1)}" cy="${lastY}" r="4" fill="${color}"/>
+    ${yLabels}${xLabels}
+  </svg>`;
+}
+
+function resetarCarteira() {
+  if (!confirm('⚠️ Isso apagará toda a carteira e histórico. Começar do zero com $1.000?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  const badge = document.getElementById('carteiraBadge');
+  if (badge) badge.style.display = 'none';
+  renderCarteira();
+}
+
+function exportarHistorico() {
+  const p = loadPortfolio();
+  if (!p.trades.length) { alert('Nenhuma operação para exportar.'); return; }
+  const header = 'Data,Ativo,Tipo,Valor,Preço\n';
+  const rows = p.trades.map(t => `"${t.date}",${t.sym},${t.action},$${t.dollars.toFixed(2)},$${t.price.toFixed(6)}`).join('\n');
+  const blob = new Blob([header + rows], {type: 'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mentor-crypto-trades.csv';
+  a.click();
+}
+
 // ═══════════════════════════════════════════════
 //  COUNTDOWN
 // ═══════════════════════════════════════════════
@@ -912,6 +1245,7 @@ async function iniciar(force=false){
   try{
     await Promise.all([loadSinais(),loadMercado(),loadFearGreed(),loadGlobal(),loadNoticias()]);
     document.getElementById('sbUpd').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    renderCarteira();
     document.getElementById('liveLabel').textContent='AO VIVO';
     startCountdown();
   }catch(e){
@@ -944,9 +1278,10 @@ iniciar();
     Notícias
   </button>
   <div class="bn-sep"></div>
-  <button class="bn-item" id="bn-glossario" onclick="showPanel('glossario',null)">
-    <span class="bn-icon">📖</span>
-    Glossário
+  <button class="bn-item" id="bn-carteira" onclick="showPanel('carteira',null)">
+    <span class="bn-icon">💼</span>
+    <span class="bn-dot" id="carteiraBadge" style="display:none"></span>
+    Carteira
   </button>
 </nav>
 </body>
