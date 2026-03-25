@@ -14,6 +14,7 @@
   --green:#1e7d4a; --green-b:#27ae60; --green-dim:rgba(39,174,96,0.10);
   --red:#9b2335; --red-b:#e74c3c; --red-dim:rgba(231,76,60,0.10);
   --blue:#1a5276; --blue-b:#3498db; --blue-dim:rgba(52,152,219,0.10);
+  --purple:#6c3483; --purple-b:#9b59b6; --purple-dim:rgba(155,89,182,0.10);
   --r:6px; --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif; --serif:'Playfair Display',serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -79,6 +80,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .btn:hover{border-color:var(--gold-b);color:var(--gold-b);}
 .btn:disabled{opacity:0.4;cursor:not-allowed;}
 .btn-primary{background:var(--gold-glow);border-color:var(--gold);color:var(--gold-b);}
+.btn-danger{border-color:var(--red-b);color:var(--red-b);}
+.btn-danger:hover{background:var(--red-dim);}
 
 /* MENTOR CARD */
 .mentor-card{background:linear-gradient(135deg,#0a1824,#070e18);border:1px solid var(--border2);border-left:3px solid var(--gold-b);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;position:relative;overflow:hidden;}
@@ -145,7 +148,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .fng-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;margin-bottom:14px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
 .fng-number{font-family:var(--mono);font-size:3.2rem;font-weight:600;line-height:1;text-align:center;min-width:80px;}
 .fng-bar-wrap{flex:1;min-width:200px;}
-.fng-label-big{font-size:1rem;font-weight:700;margin-bottom:8px;}
 .fng-bar{height:8px;border-radius:4px;position:relative;margin-bottom:8px;background:linear-gradient(90deg,#e74c3c 0%,#e67e22 25%,#f0b429 50%,#27ae60 100%);}
 .fng-cursor{position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:white;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--gold-b);transform:translateX(-50%);transition:left 0.8s cubic-bezier(0.34,1.56,0.64,1);}
 .fng-ticks{display:flex;justify-content:space-between;font-size:0.58rem;color:var(--dim);margin-bottom:10px;}
@@ -207,7 +209,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .error-box{padding:13px 16px;border-radius:var(--r);background:var(--red-dim);border:1px solid rgba(231,76,60,0.3);color:var(--red-b);font-size:0.77rem;margin-bottom:12px;}
 .info-box{padding:13px 16px;border-radius:var(--r);background:var(--gold-dim);border:1px solid rgba(200,146,42,0.3);color:var(--gold-b);font-size:0.76rem;line-height:1.6;margin-bottom:14px;}
 .info-box a{color:var(--blue-b);}
-
 .countdown-bar{text-align:center;padding:9px;font-family:var(--mono);font-size:0.62rem;color:var(--dim);margin-top:10px;}
 
 /* UTIL */
@@ -215,45 +216,76 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
 @media(max-width:680px){.grid2{grid-template-columns:1fr;}}
 
-/* MOBILE */
-@media(max-width:900px){
-  .sidebar{position:fixed;left:-270px;top:56px;z-index:300;transition:left 0.28s ease;height:calc(100vh - 56px);width:270px;box-shadow:4px 0 24px rgba(0,0,0,0.5);}
-  .sidebar.open{left:0;}
-  .sidebar-overlay{display:block;}
-  .main{padding:12px 10px 80px;}
-  .topbar-center{display:none;}
-  .status-bar{display:none;}
-  .sec-title{font-size:1.1rem;}
-  .signal-card{padding:13px 12px;gap:10px;}
-  .sig-learn{font-size:0.78rem;}
-  .inds-row{gap:5px;}
-  .ind{font-size:0.62rem;padding:2px 7px;}
-  .score-row>span:last-child{display:none;}
-}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:299;top:56px;}
-.menu-btn{display:none;background:none;border:none;color:var(--muted);font-size:1.25rem;cursor:pointer;padding:4px;}
-@media(max-width:900px){.menu-btn{display:block;}}
+/* ── AUTO TRADER ── */
+.bots-header{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:700px){.bots-header{grid-template-columns:1fr;}}
 
-/* BOTTOM NAV (mobile only) */
-.bottom-nav{display:none;}
-@media(max-width:900px){
-  .bottom-nav{
-    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:250;
-    background:rgba(8,12,16,0.98);border-top:1px solid var(--border);
-    backdrop-filter:blur(20px);height:62px;padding:0 4px;
-  }
-  .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    background:none;border:none;cursor:pointer;padding:6px 2px;position:relative;color:var(--muted);
-    font-family:var(--sans);font-size:0.52rem;font-weight:600;letter-spacing:0.3px;transition:color 0.15s;}
-  .bn-item.active{color:var(--gold-b);}
-  .bn-icon{font-size:1.25rem;line-height:1;}
-  .bn-dot{position:absolute;top:7px;right:calc(50% - 14px);width:7px;height:7px;border-radius:50%;
-    background:var(--red-b);border:1.5px solid var(--bg);display:none;}
-  .bn-dot.show{display:block;}
-  .bn-sep{width:1px;background:var(--border);margin:10px 0;}
-}
+.bot-summary-card{border-radius:var(--r);padding:16px;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden;transition:border-color 0.2s;}
+.bot-summary-card:hover{border-color:var(--border2);}
+.bot-summary-card::before{content:'';position:absolute;inset:0;opacity:0.04;pointer-events:none;}
+.bot-card-conservative::before{background:var(--blue-b);}
+.bot-card-moderate::before{background:var(--gold-b);}
+.bot-card-aggressive::before{background:var(--red-b);}
+.bot-card-conservative{border-top:3px solid var(--blue-b);}
+.bot-card-moderate{border-top:3px solid var(--gold-b);}
+.bot-card-aggressive{border-top:3px solid var(--red-b);}
 
-/* ── CARTEIRA ── */
+.bot-header-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.bot-icon{font-size:1.4rem;}
+.bot-name{font-family:var(--serif);font-size:0.95rem;font-weight:700;}
+.bot-status-pill{margin-left:auto;font-size:0.55rem;font-weight:700;letter-spacing:1.5px;padding:2px 8px;border-radius:10px;}
+.bot-status-running{background:var(--green-dim);color:var(--green-b);border:1px solid rgba(39,174,96,0.3);}
+.bot-status-idle{background:var(--border);color:var(--muted);}
+
+.bot-pnl{font-family:var(--mono);font-size:1.6rem;font-weight:700;line-height:1;margin-bottom:4px;}
+.bot-pnl-sub{font-size:0.62rem;color:var(--muted);margin-bottom:12px;}
+.bot-stats-row{display:flex;gap:0;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;}
+.bot-stat{flex:1;text-align:center;border-right:1px solid var(--border);}
+.bot-stat:last-child{border-right:none;}
+.bot-stat-label{font-size:0.53rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.bot-stat-val{font-family:var(--mono);font-size:0.73rem;font-weight:600;}
+
+.bot-config-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+.bot-cfg-tag{font-size:0.57rem;padding:2px 7px;border-radius:3px;background:rgba(0,0,0,0.3);border:1px solid var(--border2);color:var(--muted);}
+
+/* LOG */
+.log-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.log-tab{padding:8px 16px;font-size:0.72rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;transition:all 0.15s;font-family:var(--sans);}
+.log-tab:hover{color:var(--text);}
+.log-tab.active{color:var(--gold-b);border-bottom-color:var(--gold-b);}
+
+.log-wrap{max-height:480px;overflow-y:auto;padding-right:4px;}
+.log-wrap::-webkit-scrollbar{width:3px;}
+.log-wrap::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.log-entry{display:flex;gap:10px;padding:9px 12px;border-radius:4px;margin-bottom:5px;border:1px solid transparent;animation:fadeUp 0.3s ease;}
+.log-entry.log-buy{background:rgba(39,174,96,0.06);border-color:rgba(39,174,96,0.15);}
+.log-entry.log-sell{background:rgba(231,76,60,0.06);border-color:rgba(231,76,60,0.15);}
+.log-entry.log-stop{background:rgba(231,76,60,0.1);border-color:rgba(231,76,60,0.25);}
+.log-entry.log-scan{background:rgba(0,0,0,0.15);border-color:var(--border);}
+.log-entry.log-info{background:var(--gold-dim);border-color:rgba(200,146,42,0.2);}
+
+.log-time{font-family:var(--mono);font-size:0.58rem;color:var(--dim);white-space:nowrap;margin-top:2px;min-width:48px;}
+.log-msg{font-size:0.74rem;color:var(--text);line-height:1.5;flex:1;}
+.log-pnl{font-family:var(--mono);font-size:0.7rem;font-weight:700;white-space:nowrap;margin-top:1px;}
+
+/* chart */
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:18px;}
+.chart-title{font-size:0.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.chart-svg-wrap{width:100%;overflow-x:auto;}
+
+/* comparison chart */
+.comparison-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:20px;}
+.comp-title{font-size:0.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.comp-sub{font-size:0.62rem;color:var(--dim);margin-bottom:12px;}
+.comp-legend{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+.comp-leg-item{display:flex;align-items:center;gap:5px;font-size:0.63rem;color:var(--muted);}
+.comp-leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* bot reset */
+.bots-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+
+/* CARTEIRA */
 .carteira-hero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:18px;}
 @media(max-width:680px){.carteira-hero{grid-template-columns:1fr 1fr;}}
 .ch-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
@@ -268,11 +300,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .hc-pnl{font-family:var(--mono);font-size:0.75rem;font-weight:600;}
 .hc-row{display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);}
 .hc-val{color:var(--text);font-family:var(--mono);}
-/* chart */
-.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:18px;}
-.chart-title{font-size:0.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
-.chart-svg-wrap{width:100%;overflow-x:auto;}
-/* trade input */
 .trade-box{margin-top:12px;padding:12px 14px;background:rgba(0,0,0,0.25);border-radius:var(--r);border:1px solid var(--border);}
 .trade-box-title{font-size:0.63rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
 .trade-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
@@ -286,9 +313,34 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
 .trade-feedback{font-size:0.72rem;padding:5px 0;font-weight:600;}
 .trade-feedback.ok{color:var(--green-b);}
 .trade-feedback.err{color:var(--red-b);}
-/* reset btn */
-.btn-danger{border-color:var(--red-b);color:var(--red-b);}
-.btn-danger:hover{background:var(--red-dim);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .sidebar{position:fixed;left:-270px;top:56px;z-index:300;transition:left 0.28s ease;height:calc(100vh - 56px);width:270px;box-shadow:4px 0 24px rgba(0,0,0,0.5);}
+  .sidebar.open{left:0;}
+  .sidebar-overlay{display:block;}
+  .main{padding:12px 10px 80px;}
+  .topbar-center{display:none;}
+  .status-bar{display:none;}
+  .sec-title{font-size:1.1rem;}
+  .signal-card{padding:13px 12px;gap:10px;}
+  .bots-header{grid-template-columns:1fr;}
+}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:299;top:56px;}
+.menu-btn{display:none;background:none;border:none;color:var(--muted);font-size:1.25rem;cursor:pointer;padding:4px;}
+@media(max-width:900px){.menu-btn{display:block;}}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;}
+@media(max-width:900px){
+  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:250;background:rgba(8,12,16,0.98);border-top:1px solid var(--border);backdrop-filter:blur(20px);height:62px;padding:0 4px;}
+  .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;cursor:pointer;padding:6px 2px;position:relative;color:var(--muted);font-family:var(--sans);font-size:0.52rem;font-weight:600;letter-spacing:0.3px;transition:color 0.15s;}
+  .bn-item.active{color:var(--gold-b);}
+  .bn-icon{font-size:1.25rem;line-height:1;}
+  .bn-dot{position:absolute;top:7px;right:calc(50% - 14px);width:7px;height:7px;border-radius:50%;background:var(--red-b);border:1.5px solid var(--bg);display:none;}
+  .bn-dot.show{display:block;}
+  .bn-sep{width:1px;background:var(--border);margin:10px 0;}
+}
 </style>
 </head>
 <body>
@@ -323,6 +375,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
     <button class="nav-item active" onclick="showPanel('sinais',this)"><span class="nav-icon">🔔</span>Sinais Técnicos<span class="nav-badge" id="sinalBadge" style="display:none">!</span></button>
     <button class="nav-item" onclick="showPanel('mercado',this)"><span class="nav-icon">📈</span>Mercado Ao Vivo</button>
     <button class="nav-item" onclick="showPanel('fng',this)"><span class="nav-icon">😰</span>Fear &amp; Greed</button>
+    <div class="nav-section-label" style="margin-top:6px">Robôs</div>
+    <button class="nav-item" onclick="showPanel('autotrader',this)"><span class="nav-icon">🤖</span>Auto Trader<span class="nav-badge" id="botBadge" style="display:none">LIVE</span></button>
     <div class="nav-section-label" style="margin-top:6px">Simulador</div>
     <button class="nav-item" onclick="showPanel('carteira',this)"><span class="nav-icon">💼</span>Minha Carteira<span class="nav-badge" id="carteiraBadge" style="display:none">$</span></button>
     <div class="nav-section-label" style="margin-top:6px">Contexto</div>
@@ -362,6 +416,22 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
       <div class="countdown-bar" id="countdown"></div>
     </div>
 
+    <!-- AUTO TRADER -->
+    <div class="panel" id="panel-autotrader">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🤖 Auto Trader — 3 Robôs</div>
+          <div class="sec-sub">Cada robô opera com perfil diferente · $1.000 fictícios cada · opera a cada ciclo de 15 min</div>
+        </div>
+        <div class="sec-actions">
+          <button class="btn btn-danger" onclick="resetarBots()">↺ Resetar Robôs</button>
+          <button class="btn" onclick="exportarLogBots()">⬇ Exportar Log</button>
+        </div>
+      </div>
+      <div id="botWrap">
+        <div class="loading-box"><div class="spinner"></div>Aguardando primeiro ciclo...</div>
+      </div>
+    </div>
 
     <!-- CARTEIRA -->
     <div class="panel" id="panel-carteira">
@@ -375,9 +445,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
           <button class="btn btn-danger" onclick="resetarCarteira()">↺ Resetar</button>
         </div>
       </div>
-      <div id="carteiraWrap">
-        <div class="loading-box"><div class="spinner"></div>Carregando carteira...</div>
-      </div>
+      <div id="carteiraWrap"><div class="loading-box"><div class="spinner"></div>Carregando carteira...</div></div>
     </div>
 
     <!-- MERCADO -->
@@ -444,6 +512,410 @@ const COINS = [
   {sym:'XLM', name:'Stellar',      pair:'XLMUSDT'},
 ];
 let countdownTimer = null;
+let livePrices = {};
+let lastSignals = [];
+
+// ═══════════════════════════════════════════════
+//  BOT CONFIG
+// ═══════════════════════════════════════════════
+const INITIAL_BOT_CASH = 1000;
+const BOT_CONFIGS = [
+  {
+    id: 'conservative', name: 'Conservador', icon: '🛡️',
+    color: 'var(--blue-b)', cardClass: 'bot-card-conservative',
+    confidences: ['high'],
+    stopLoss: 0.05,       // 5%
+    riskPct: 0.20,        // 20% por trade
+    maxPositions: 3,
+    desc: 'Só sinais de Alta Confiança · Stop Loss 5% · máx 3 posições',
+    confLabel: 'Alta Confiança'
+  },
+  {
+    id: 'moderate', name: 'Moderado', icon: '⚖️',
+    color: 'var(--gold-b)', cardClass: 'bot-card-moderate',
+    confidences: ['high', 'med'],
+    stopLoss: 0.08,       // 8%
+    riskPct: 0.20,
+    maxPositions: 4,
+    desc: 'Alta + Média Confiança · Stop Loss 8% · máx 4 posições',
+    confLabel: 'Alta + Média'
+  },
+  {
+    id: 'aggressive', name: 'Agressivo', icon: '🔥',
+    color: 'var(--red-b)', cardClass: 'bot-card-aggressive',
+    confidences: ['high', 'med', 'low'],
+    stopLoss: 0.15,       // 15%
+    riskPct: 0.20,
+    maxPositions: 6,
+    desc: 'Todos os sinais · Stop Loss 15% · máx 6 posições',
+    confLabel: 'Todos'
+  }
+];
+
+function botKey(id){ return `mentor_bot_${id}_v2`; }
+
+function loadBot(id){
+  try{ const r=localStorage.getItem(botKey(id)); if(r) return JSON.parse(r); }catch(e){}
+  return {cash:INITIAL_BOT_CASH,holdings:{},log:[],history:[{t:Date.now(),v:INITIAL_BOT_CASH}],
+    stats:{trades:0,wins:0,losses:0,totalPnl:0,cyclesRun:0}};
+}
+
+function saveBot(id,state){ localStorage.setItem(botKey(id),JSON.stringify(state)); }
+
+function getBotValue(state,prices){
+  let total=state.cash;
+  for(const [sym,h] of Object.entries(state.holdings)) total+=h.qty*(prices[sym]||0);
+  return total;
+}
+
+// ═══════════════════════════════════════════════
+//  AUTO TRADER ENGINE
+// ═══════════════════════════════════════════════
+function runAutoTrader(signals){
+  if(!signals||!signals.length) return;
+  lastSignals=signals;
+
+  BOT_CONFIGS.forEach(cfg=>{
+    const state=loadBot(cfg.id);
+    state.stats=state.stats||{trades:0,wins:0,losses:0,totalPnl:0,cyclesRun:0};
+    state.stats.cyclesRun++;
+    const newLog=[];
+
+    // ── 1. Verificar Stop Loss nas posições abertas ──
+    for(const [sym,h] of Object.entries({...state.holdings})){
+      const price=livePrices[sym];
+      if(!price) continue;
+      const pnlPct=(price-h.avgPrice)/h.avgPrice;
+      if(pnlPct<=-cfg.stopLoss){
+        const received=h.qty*price;
+        const pnl=received-h.invested;
+        state.cash+=received;
+        state.stats.trades++;
+        if(pnl>=0) state.stats.wins++; else state.stats.losses++;
+        state.stats.totalPnl+=pnl;
+        newLog.push({
+          t:Date.now(),type:'stop',sym,pnl,
+          msg:`🛑 <b>STOP LOSS</b> — ${sym} caiu ${(pnlPct*100).toFixed(1)}% desde entrada. Vendido por <b>$${received.toFixed(2)}</b>. P&L: <b>${pnl>=0?'+':''}$${pnl.toFixed(2)}</b>`
+        });
+        delete state.holdings[sym];
+      }
+    }
+
+    // ── 2. Verificar sinais de VENDA para posições abertas ──
+    const sellSigs=signals.filter(s=>s.action==='VENDER'&&cfg.confidences.includes(s.confidence));
+    for(const sig of sellSigs){
+      const sym=sig.coin.sym;
+      const h=state.holdings[sym];
+      if(!h||h.qty<=0) continue;
+      const price=livePrices[sym]||sig.price;
+      if(!price) continue;
+      const received=h.qty*price;
+      const pnl=received-h.invested;
+      state.cash+=received;
+      state.stats.trades++;
+      if(pnl>=0) state.stats.wins++; else state.stats.losses++;
+      state.stats.totalPnl+=pnl;
+      newLog.push({
+        t:Date.now(),type:'sell',sym,pnl,
+        msg:`📤 <b>VENDA</b> — ${sym} a $${price.toFixed(4)} · Score de venda: ${sig.sellScore}pts · Recebido: <b>$${received.toFixed(2)}</b> · P&L: <b>${pnl>=0?'+':''}$${pnl.toFixed(2)}</b>`
+      });
+      delete state.holdings[sym];
+    }
+
+    // ── 3. Verificar sinais de COMPRA ──
+    const openCount=Object.keys(state.holdings).length;
+    const buySigs=signals
+      .filter(s=>s.action==='COMPRAR'&&cfg.confidences.includes(s.confidence)&&!state.holdings[s.coin.sym])
+      .sort((a,b)=>b.buyScore-a.buyScore);
+
+    let slotsUsed=openCount;
+    for(const sig of buySigs){
+      if(slotsUsed>=cfg.maxPositions) break;
+      if(state.cash<10) break;
+      const sym=sig.coin.sym;
+      const price=livePrices[sym]||sig.price;
+      if(!price) continue;
+      const dollars=Math.min(state.cash*cfg.riskPct,state.cash);
+      if(dollars<5) continue;
+      const qty=dollars/price;
+      state.cash-=dollars;
+      state.holdings[sym]={qty,avgPrice:price,invested:dollars};
+      slotsUsed++;
+      const confStr={high:'Alta Confiança',med:'Confiança Média',low:'Baixa Confiança'}[sig.confidence]||sig.confidence;
+      newLog.push({
+        t:Date.now(),type:'buy',sym,pnl:null,
+        msg:`💰 <b>COMPRA</b> — ${sym} a $${price.toFixed(4)} · Score: ${sig.buyScore}pts · [${confStr}] · Investido: <b>$${dollars.toFixed(2)}</b> · Stop Loss em $${(price*(1-cfg.stopLoss)).toFixed(4)}`
+      });
+    }
+
+    // ── 4. Se nenhuma ação: log de scan ──
+    if(newLog.length===0){
+      const openPos=Object.keys(state.holdings);
+      const openStr=openPos.length?`Posições abertas: ${openPos.join(', ')}.`:' Sem posições abertas.';
+      newLog.push({
+        t:Date.now(),type:'scan',sym:null,pnl:null,
+        msg:`🔍 <b>SCAN</b> — ${signals.length} ativos analisados. Nenhuma operação necessária.${openStr}`
+      });
+    }
+
+    // ── 5. Verificar take profit parcial (lucro > 15%) ──
+    for(const [sym,h] of Object.entries({...state.holdings})){
+      const price=livePrices[sym];
+      if(!price) continue;
+      const pnlPct=(price-h.avgPrice)/h.avgPrice;
+      if(pnlPct>=0.15){
+        // Realiza 50% da posição
+        const sellQty=h.qty*0.5;
+        const received=sellQty*price;
+        const partialPnl=received-(h.invested*0.5);
+        state.cash+=received;
+        h.qty-=sellQty;
+        h.invested*=0.5;
+        state.stats.trades++;
+        state.stats.wins++;
+        state.stats.totalPnl+=partialPnl;
+        newLog.push({
+          t:Date.now(),type:'sell',sym,pnl:partialPnl,
+          msg:`🎯 <b>TAKE PROFIT PARCIAL</b> — ${sym} lucrou ${(pnlPct*100).toFixed(1)}%. Realizando 50% da posição. Recebido: <b>$${received.toFixed(2)}</b>`
+        });
+      }
+    }
+
+    // Snapshot de valor
+    const total=getBotValue(state,livePrices);
+    state.history.push({t:Date.now(),v:total});
+    if(state.history.length>500) state.history=state.history.slice(-500);
+
+    // Prepend novos logs
+    state.log=[...newLog,...(state.log||[])].slice(0,200);
+    saveBot(cfg.id,state);
+  });
+
+  // Atualizar badge
+  const badge=document.getElementById('botBadge');
+  if(badge){ badge.style.display=''; }
+
+  // Re-render se painel ativo
+  if(document.getElementById('panel-autotrader').classList.contains('active')) renderBots();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER BOTS
+// ═══════════════════════════════════════════════
+let activeLogTab='conservative';
+
+function renderBots(){
+  const wrap=document.getElementById('botWrap');
+  if(!wrap) return;
+
+  const states=BOT_CONFIGS.map(cfg=>({cfg,state:loadBot(cfg.id)}));
+
+  // Comparison chart data
+  const compChart=renderComparisonChart(states);
+
+  // Bot summary cards
+  const summaryCards=states.map(({cfg,state})=>{
+    const total=getBotValue(state,livePrices);
+    const pnl=total-INITIAL_BOT_CASH;
+    const pnlPct=(pnl/INITIAL_BOT_CASH*100);
+    const pnlCls=pnl>=0?'up':'dn';
+    const sign=pnl>=0?'+':'';
+    const openPos=Object.entries(state.holdings).filter(([,h])=>h.qty>0.000001);
+    const winRate=state.stats.trades>0?Math.round(state.stats.wins/state.stats.trades*100):0;
+
+    const holdHtml=openPos.length?openPos.map(([sym,h])=>{
+      const price=livePrices[sym]||0;
+      const posPnl=h.qty*price-h.invested;
+      const posPnlPct=(posPnl/h.invested*100);
+      const cls=posPnl>=0?'up':'dn';
+      const s=posPnl>=0?'+':'';
+      return `<div style="display:flex;justify-content:space-between;font-size:0.65rem;padding:3px 0;border-bottom:1px solid var(--border)">
+        <span style="font-family:var(--mono);color:var(--gold-b)">${sym}</span>
+        <span style="${cls==='up'?'color:var(--green-b)':'color:var(--red-b)'}">${s}${posPnlPct.toFixed(1)}%</span>
+        <span style="color:var(--muted)">$${(h.qty*price).toFixed(2)}</span>
+      </div>`;
+    }).join(''):'<div style="font-size:0.65rem;color:var(--dim);padding:4px 0">Nenhuma posição aberta</div>';
+
+    return `<div class="bot-summary-card ${cfg.cardClass}">
+      <div class="bot-header-row">
+        <span class="bot-icon">${cfg.icon}</span>
+        <span class="bot-name">${cfg.name}</span>
+        <span class="bot-status-pill bot-status-running">● AO VIVO</span>
+      </div>
+      <div class="bot-pnl ${pnlCls}">${sign}$${Math.abs(pnl).toFixed(2)}</div>
+      <div class="bot-pnl-sub ${pnlCls}">${sign}${pnlPct.toFixed(2)}% total · $${total.toFixed(2)}</div>
+      <div class="bot-stats-row">
+        <div class="bot-stat"><div class="bot-stat-label">Trades</div><div class="bot-stat-val">${state.stats.trades}</div></div>
+        <div class="bot-stat"><div class="bot-stat-label">Win Rate</div><div class="bot-stat-val ${winRate>=50?'up':'dn'}">${winRate}%</div></div>
+        <div class="bot-stat"><div class="bot-stat-label">Posições</div><div class="bot-stat-val">${openPos.length}/${cfg.maxPositions}</div></div>
+        <div class="bot-stat"><div class="bot-stat-label">Ciclos</div><div class="bot-stat-val">${state.stats.cyclesRun}</div></div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="font-size:0.56rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Posições Abertas</div>
+        ${holdHtml}
+      </div>
+      <div class="bot-config-row">
+        <span class="bot-cfg-tag">🎯 ${cfg.confLabel}</span>
+        <span class="bot-cfg-tag">🛑 Stop ${(cfg.stopLoss*100)}%</span>
+        <span class="bot-cfg-tag">💰 20%/trade</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Log tabs
+  const logTabs=BOT_CONFIGS.map(cfg=>`
+    <button class="log-tab ${activeLogTab===cfg.id?'active':''}" onclick="setLogTab('${cfg.id}')">${cfg.icon} ${cfg.name}</button>
+  `).join('');
+
+  // Active log entries
+  const activeState=loadBot(activeLogTab);
+  const activeCfg=BOT_CONFIGS.find(c=>c.id===activeLogTab);
+  const logHtml=activeState.log.length?activeState.log.map(entry=>{
+    const time=new Date(entry.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const cls={buy:'log-buy',sell:'log-sell',stop:'log-stop',scan:'log-scan',info:'log-info'}[entry.type]||'log-scan';
+    const pnlHtml=entry.pnl!=null?`<div class="log-pnl ${entry.pnl>=0?'up':'dn'}">${entry.pnl>=0?'+':''}$${Math.abs(entry.pnl).toFixed(2)}</div>`:'';
+    return `<div class="log-entry ${cls}">
+      <div class="log-time">${time}</div>
+      <div class="log-msg">${entry.msg}</div>
+      ${pnlHtml}
+    </div>`;
+  }).join(''):`<div class="loading-box" style="padding:20px">Aguardando próximo ciclo de análise...</div>`;
+
+  // Individual history chart for active bot
+  const activeHist=activeState.history.slice(-80);
+  const miniChart=activeHist.length>1?renderBotChart(activeHist,activeCfg):'';
+
+  wrap.innerHTML=`
+    <div class="bots-header">${summaryCards}</div>
+    <div class="comparison-wrap">
+      <div class="comp-title">Comparação de Performance</div>
+      <div class="comp-sub">Evolução do patrimônio dos 3 robôs — ponto de partida: $${INITIAL_BOT_CASH}</div>
+      <div class="comp-legend">
+        <div class="comp-leg-item"><div class="comp-leg-dot" style="background:#3498db"></div>Conservador</div>
+        <div class="comp-leg-item"><div class="comp-leg-dot" style="background:#e0a83a"></div>Moderado</div>
+        <div class="comp-leg-item"><div class="comp-leg-dot" style="background:#e74c3c"></div>Agressivo</div>
+      </div>
+      <div class="chart-svg-wrap">${compChart}</div>
+    </div>
+    <div class="chart-wrap" style="margin-bottom:0">
+      <div class="chart-title">${activeCfg.icon} ${activeCfg.name} — Histórico de Patrimônio</div>
+      <div class="chart-svg-wrap">${miniChart||'<div style="color:var(--dim);font-size:0.73rem;padding:10px 0">Aguardando dados...</div>'}</div>
+    </div>
+    <div style="margin-top:18px">
+      <div class="log-tabs">${logTabs}<span style="margin-left:auto;font-size:0.62rem;color:var(--dim);padding:8px 0;align-self:center">Últimas ${activeState.log.length} entradas</span></div>
+      <div class="log-wrap">${logHtml}</div>
+    </div>
+  `;
+}
+
+function setLogTab(id){
+  activeLogTab=id;
+  renderBots();
+}
+
+// ═══════════════════════════════════════════════
+//  CHARTS
+// ═══════════════════════════════════════════════
+function renderBotChart(hist,cfg){
+  const W=560,H=120,PAD={t:8,r:10,b:24,l:50};
+  const vals=hist.map(h=>h.v);
+  const min=Math.min(...vals)*0.995, max=Math.max(...vals)*1.005;
+  const range=max-min||1;
+  const iW=W-PAD.l-PAD.r, iH=H-PAD.t-PAD.b;
+  const x=i=>PAD.l+(i/(hist.length-1))*iW;
+  const y=v=>PAD.t+iH-((v-min)/range)*iH;
+  const pts=hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' ');
+  const area=`M${x(0)},${PAD.t+iH} L${hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' L')} L${x(hist.length-1)},${PAD.t+iH} Z`;
+  const color={conservative:'#3498db',moderate:'#e0a83a',aggressive:'#e74c3c'}[cfg.id]||'#27ae60';
+  const lastV=vals[vals.length-1];
+  const steps=3;
+  const yLabels=Array.from({length:steps+1},(_,i)=>{
+    const v=min+(range*i/steps);
+    return `<text x="${PAD.l-5}" y="${y(v)+4}" text-anchor="end" fill="#4a6680" font-size="10" font-family="monospace">$${v.toFixed(0)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:280px;display:block">
+    <defs><linearGradient id="bg${cfg.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${PAD.t+iH}" x2="${PAD.l+iW}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${y(INITIAL_BOT_CASH)}" x2="${PAD.l+iW}" y2="${y(INITIAL_BOT_CASH)}" stroke="#2a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="${area}" fill="url(#bg${cfg.id})"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(hist.length-1)}" cy="${y(lastV)}" r="4" fill="${color}"/>
+    ${yLabels}
+  </svg>`;
+}
+
+function renderComparisonChart(states){
+  const W=700,H=160,PAD={t:10,r:10,b:28,l:55};
+  const iW=W-PAD.l-PAD.r, iH=H-PAD.t-PAD.b;
+  const colors={conservative:'#3498db',moderate:'#e0a83a',aggressive:'#e74c3c'};
+
+  // Gather all values to find global min/max
+  const allVals=states.flatMap(({state})=>state.history.map(h=>h.v));
+  if(allVals.length<2) return '<div style="color:var(--dim);font-size:0.73rem;padding:16px">Aguardando dados dos robôs...</div>';
+  const min=Math.min(...allVals,INITIAL_BOT_CASH)*0.995;
+  const max=Math.max(...allVals)*1.005;
+  const range=max-min||1;
+  const y=v=>PAD.t+iH-((v-min)/range)*iH;
+
+  // Normalize x to the length of the longest history
+  const maxLen=Math.max(...states.map(s=>s.state.history.length));
+  const xForIdx=(arr,i)=>PAD.l+(i/(Math.max(arr.length-1,1)))*iW;
+
+  const lines=states.map(({cfg,state})=>{
+    if(state.history.length<2) return '';
+    const pts=state.history.map((h,i)=>`${xForIdx(state.history,i)},${y(h.v)}`).join(' ');
+    const lastX=xForIdx(state.history,state.history.length-1);
+    const lastY=y(state.history[state.history.length-1].v);
+    return `<polyline points="${pts}" fill="none" stroke="${colors[cfg.id]}" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+            <circle cx="${lastX}" cy="${lastY}" r="4" fill="${colors[cfg.id]}"/>`;
+  }).join('');
+
+  // Y-axis
+  const steps=4;
+  const yLabels=Array.from({length:steps+1},(_,i)=>{
+    const v=min+(range*i/steps);
+    return `<text x="${PAD.l-5}" y="${y(v)+4}" text-anchor="end" fill="#4a6680" font-size="10" font-family="monospace">$${v.toFixed(0)}</text>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:300px;display:block">
+    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${PAD.t+iH}" x2="${PAD.l+iW}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${y(INITIAL_BOT_CASH)}" x2="${PAD.l+iW}" y2="${y(INITIAL_BOT_CASH)}" stroke="#2a3f55" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="${PAD.l+iW+3}" y="${y(INITIAL_BOT_CASH)+4}" fill="#2a3f55" font-size="9" font-family="monospace">$1000</text>
+    ${lines}${yLabels}
+  </svg>`;
+}
+
+// ═══════════════════════════════════════════════
+//  BOT ACTIONS
+// ═══════════════════════════════════════════════
+function resetarBots(){
+  if(!confirm('⚠️ Isso apagará todos os robôs e histórico. Começar do zero?')) return;
+  BOT_CONFIGS.forEach(cfg=>localStorage.removeItem(botKey(cfg.id)));
+  renderBots();
+}
+
+function exportarLogBots(){
+  const rows=['Robô,Horário,Tipo,Ativo,Mensagem,P&L'];
+  BOT_CONFIGS.forEach(cfg=>{
+    const state=loadBot(cfg.id);
+    (state.log||[]).forEach(e=>{
+      const t=new Date(e.t).toLocaleString('pt-BR');
+      const msg=e.msg.replace(/<[^>]+>/g,'');
+      const pnl=e.pnl!=null?e.pnl.toFixed(2):'';
+      rows.push(`"${cfg.name}","${t}","${e.type}","${e.sym||'—'}","${msg}","${pnl}"`);
+    });
+  });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='mentor-bots-log.csv';
+  a.click();
+}
 
 // ═══════════════════════════════════════════════
 //  NAVEGAÇÃO
@@ -454,14 +926,13 @@ function showPanel(id, btn) {
   document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
   document.getElementById('panel-' + id).classList.add('active');
   if (btn) btn.classList.add('active');
-  // also highlight bottom nav item
   const bnBtn = document.getElementById('bn-' + id);
   if (bnBtn) bnBtn.classList.add('active');
-  // close sidebar & overlay
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('sidebarOverlay').style.display = 'none';
-  // scroll to top of main
   document.querySelector('.main').scrollTop = 0;
+  if (id === 'autotrader') renderBots();
+  if (id === 'carteira') renderCarteira();
 }
 function toggleSidebar() {
   const s = document.getElementById('sidebar');
@@ -545,7 +1016,7 @@ function calcBollinger(candles, p=20, sd=2) {
 }
 
 // ═══════════════════════════════════════════════
-//  GERA SINAL — REGRAS TÉCNICAS OBJETIVAS
+//  GERA SINAL
 // ═══════════════════════════════════════════════
 function generateSignal(coin, candles, ticker) {
   const price=+ticker.lastPrice, chg24=+ticker.priceChangePercent;
@@ -554,7 +1025,6 @@ function generateSignal(coin, candles, ticker) {
   let buyScore=0, sellScore=0;
   const buyReasons=[], sellReasons=[], indicators=[];
 
-  // RSI
   const rsiF=rsi.toFixed(1);
   if(rsi<25){buyScore+=4;buyReasons.push(`Índice de Força (RSI: ${rsiF}) em zona de sobrevenda extrema — o ativo foi vendido além do razoável, historicamente sinal de recuperação`);indicators.push({l:`RSI ${rsiF}`,c:'good'});}
   else if(rsi<35){buyScore+=2;buyReasons.push(`Índice de Força (RSI: ${rsiF}) indica sobrevenda — o ativo perdeu mais valor do que os fundamentos justificam`);indicators.push({l:`RSI ${rsiF}`,c:'good'});}
@@ -564,30 +1034,24 @@ function generateSignal(coin, candles, ticker) {
   else if(rsi>60){sellScore+=1;indicators.push({l:`RSI ${rsiF}`,c:'warn'});}
   else{indicators.push({l:`RSI ${rsiF}`,c:''});}
 
-  // MA Cross
   if(ma9>ma21){buyScore+=2;buyReasons.push(`Média dos últimos 9 dias (${fmt(ma9)}) acima da média de 21 dias (${fmt(ma21)}) — sinal clássico de tendência de alta`);indicators.push({l:'Tendência ↑ (curto prazo)',c:'good'});}
   else{sellScore+=2;sellReasons.push(`Média dos últimos 9 dias (${fmt(ma9)}) abaixo da média de 21 dias (${fmt(ma21)}) — sinal clássico de tendência de baixa`);indicators.push({l:'Tendência ↓ (curto prazo)',c:'bad'});}
 
-  // MA50
   if(price>ma50){buyScore+=1;indicators.push({l:'Preço acima da média longa',c:'good'});}
   else{sellScore+=1;indicators.push({l:'Preço abaixo da média longa',c:'bad'});}
 
-  // MACD
   if(macd.macdLine>macd.signal&&macd.histogram>0){buyScore+=2;buyReasons.push(`Impulso de compra ativo: o indicador de tendência (MACD) está positivo — os compradores estão no controle do movimento`);indicators.push({l:'Impulso comprador ↑',c:'good'});}
   else if(macd.macdLine<macd.signal&&macd.histogram<0){sellScore+=2;sellReasons.push(`Impulso de venda ativo: o indicador de tendência (MACD) está negativo — os vendedores estão controlando o movimento`);indicators.push({l:'Impulso vendedor ↓',c:'bad'});}
   else{indicators.push({l:'Impulso neutro',c:''});}
 
-  // Bollinger
   if(price<=bb.lower){buyScore+=3;buyReasons.push(`Preço tocou o limite estatístico inferior (${fmt(bb.lower)}) — estatisticamente, o preço tende a se recuperar a partir desse ponto`);indicators.push({l:'Preço no limite baixo',c:'good'});}
   else if(price>=bb.upper){sellScore+=3;sellReasons.push(`Preço tocou o limite estatístico superior (${fmt(bb.upper)}) — estatisticamente, o preço costuma recuar a partir desse ponto`);indicators.push({l:'Preço no limite alto',c:'bad'});}
   else{const p=Math.round(bb.percentB*100);indicators.push({l:`Banda ${p<30?'perto do fundo':p>70?'perto do topo':'no meio'}`,c:p<30?'good':p>70?'bad':''});}
 
-  // 24h momentum
   if(chg24<-8){buyScore+=1;indicators.push({l:`${chg24.toFixed(1)}% 24h`,c:'warn'});}
   else if(chg24>8){sellScore+=1;indicators.push({l:`+${chg24.toFixed(1)}% 24h`,c:'warn'});}
   else{indicators.push({l:`${chg24>=0?'+':''}${chg24.toFixed(1)}% 24h`,c:chg24>0?'good':chg24<0?'bad':''});}
 
-  // Decisão
   let action,cls,icon,reason,confidence;
   if(buyScore>=7&&buyScore>sellScore+3){action='COMPRAR';cls='buy';icon='🟢';reason=buyReasons[0]||`Múltiplos indicadores apontam oportunidade (${buyScore} pts vs ${sellScore} pts)`;confidence=buyScore>=9?'high':'med';}
   else if(sellScore>=7&&sellScore>buyScore+3){action='VENDER';cls='sell';icon='🔴';reason=sellReasons[0]||`Múltiplos indicadores apontam pressão de venda (${sellScore} pts vs ${buyScore} pts)`;confidence=sellScore>=9?'high':'med';}
@@ -596,17 +1060,14 @@ function generateSignal(coin, candles, ticker) {
   else{action='AGUARDAR';cls='hold';icon='⚪';reason=`Indicadores sem consenso claro. Não operar também é uma decisão técnica — aguardar preserva capital para oportunidades mais claras.`;confidence='low';}
 
   const lições={
-    COMPRAR:`<b>Por que este sinal?</b> Os indicadores apontam que o ativo pode estar subvalorizado ou entrando em tendência de alta. RSI abaixo de 35 significa que foi vendido além do razoável historicamente. MA9 acima de MA21 confirma que o momentum de curto prazo virou positivo. MACD positivo indica que os compradores estão no controle. Cada sinal é uma peça — quanto mais alinhadas, mais confiável o sinal.`,
-    VENDER:`<b>Por que este sinal?</b> Os indicadores sugerem que o ativo pode estar supervalorizado ou perdendo fôlego. RSI acima de 70 historicamente precede correções. MACD negativo indica que o momentum de venda tomou o controle. Bollinger no teto é um alerta estatístico de que o preço está em extremo. Isso não significa que vai cair agora — mas o risco de entrar aqui é elevado.`,
-    AGUARDAR:`<b>Por que aguardar?</b> Os indicadores não estão alinhados o suficiente para uma decisão de alta qualidade. Entrar no mercado sem clareza é apostar, não operar. Seu pai provavelmente diria: "dinheiro que não foi para operação ruim é dinheiro disponível para a próxima boa." Paciência é o indicador mais subestimado do mercado.`
+    COMPRAR:`<b>Por que este sinal?</b> Os indicadores apontam que o ativo pode estar subvalorizado ou entrando em tendência de alta. RSI abaixo de 35 significa que foi vendido além do razoável historicamente. MA9 acima de MA21 confirma que o momentum de curto prazo virou positivo. MACD positivo indica que os compradores estão no controle.`,
+    VENDER:`<b>Por que este sinal?</b> Os indicadores sugerem que o ativo pode estar supervalorizado ou perdendo fôlego. RSI acima de 70 historicamente precede correções. MACD negativo indica que o momentum de venda tomou o controle.`,
+    AGUARDAR:`<b>Por que aguardar?</b> Os indicadores não estão alinhados o suficiente para uma decisão de alta qualidade. Paciência é o indicador mais subestimado do mercado.`
   };
 
   return {coin,price,chg24,rsi,ma9,ma21,ma50,macd,bb,action,cls,icon,reason,confidence,indicators,lição:lições[action],buyScore,sellScore};
 }
 
-// ═══════════════════════════════════════════════
-//  FORMATAR
-// ═══════════════════════════════════════════════
 function fmt(n,d=2) {
   if(n>=10000) return `$${(n/1000).toFixed(1)}K`;
   if(n>=1) return `$${n.toFixed(d)}`;
@@ -666,24 +1127,21 @@ async function loadSinais() {
       results.push(generateSignal(coin,candles,ticker));
     } catch(e){}
   }));
-  if(!results.length){wrap.innerHTML='<div class="error-box">⚠️ Não foi possível carregar dados da Binance. Verifique sua conexão com a internet.</div>';return;}
+  if(!results.length){wrap.innerHTML='<div class="error-box">⚠️ Não foi possível carregar dados da Binance. Verifique sua conexão.</div>';return;}
   const order={COMPRAR:0,VENDER:1,AGUARDAR:2};
   results.sort((a,b)=>order[a.action]-order[b.action]||Math.max(b.buyScore,b.sellScore)-Math.max(a.buyScore,a.sellScore));
   const alertCount=results.filter(r=>r.action!=='AGUARDAR'&&r.confidence!=='low').length;
   const badge=document.getElementById('sinalBadge');
   badge.style.display=alertCount>0?'':'none';
   if(alertCount) badge.textContent=alertCount;
-  const bnDot=document.getElementById('bn-dot-sinais');
-  if(bnDot) bnDot.classList.toggle('show', alertCount>0);
 
-  // Mentor
   const buys=results.filter(r=>r.action==='COMPRAR'&&r.confidence!=='low');
   const sells=results.filter(r=>r.action==='VENDER'&&r.confidence!=='low');
   let msg='';
-  if(buys.length&&!sells.length) msg=`<strong>${buys.length} ativo(s)</strong> com sinais técnicos de compra: <strong>${buys.map(b=>b.coin.sym).join(', ')}</strong>. Os indicadores estão alinhados. Analise cada um individualmente antes de agir — nunca entre em tudo de uma vez.`;
-  else if(sells.length&&!buys.length) msg=`<strong>${sells.length} ativo(s)</strong> com sinais de venda: <strong>${sells.map(s=>s.coin.sym).join(', ')}</strong>. Se você tem posições nesses ativos, verifique seu stop loss. Não entre em posições novas contra a tendência.`;
-  else if(buys.length&&sells.length) msg=`Mercado dividido: <strong>${buys.length} compra(s)</strong> e <strong>${sells.length} venda(s)</strong> simultâneas. Isso indica indecisão — diminua o tamanho das posições ou aguarde até o mercado mostrar uma direção mais clara.`;
-  else msg=`Nenhum sinal forte neste momento. Os indicadores estão em zona neutra para a maioria dos ativos. <strong>Aguardar é uma estratégia válida</strong> — preservar capital para uma oportunidade clara vale mais que entrar num sinal fraco. Use esse tempo para revisar as velas e o glossário.`;
+  if(buys.length&&!sells.length) msg=`<strong>${buys.length} ativo(s)</strong> com sinais técnicos de compra: <strong>${buys.map(b=>b.coin.sym).join(', ')}</strong>. Os indicadores estão alinhados.`;
+  else if(sells.length&&!buys.length) msg=`<strong>${sells.length} ativo(s)</strong> com sinais de venda: <strong>${sells.map(s=>s.coin.sym).join(', ')}</strong>. Se você tem posições nesses ativos, verifique seu stop loss.`;
+  else if(buys.length&&sells.length) msg=`Mercado dividido: <strong>${buys.length} compra(s)</strong> e <strong>${sells.length} venda(s)</strong> simultâneas. Isso indica indecisão — diminua o tamanho das posições.`;
+  else msg=`Nenhum sinal forte neste momento. <strong>Aguardar é uma estratégia válida</strong> — use esse tempo para revisar as velas e o glossário.`;
 
   document.getElementById('mentorWrap').innerHTML=`
     <div class="mentor-card">
@@ -691,6 +1149,9 @@ async function loadSinais() {
       <div class="mentor-text">${msg}</div>
     </div>`;
   wrap.innerHTML=results.map(renderSignal).join('');
+
+  // 🤖 Roda os bots automaticamente a cada ciclo
+  runAutoTrader(results);
 }
 
 // ═══════════════════════════════════════════════
@@ -724,11 +1185,11 @@ async function loadFearGreed() {
     const data=await r.json();
     const curr=data.data[0];const val=+curr.value;const label=curr.value_classification;
     let color,desc;
-    if(val<=20){color='var(--red-b)';desc='Pânico extremo. O mercado está vendendo por medo puro, não por fundamentos. Historicamente, esse nível precede recuperações significativas. <b>Comprar no pânico exige coragem — mas é onde surgem as melhores oportunidades.</b>';}
-    else if(val<=45){color='var(--gold-b)';desc='Mercado com medo. Investidores estão inseguros. Bons ativos podem estar sendo vendidos por emoção, criando distorções de preço. Zona de atenção — não de pânico.';}
-    else if(val<=55){color='var(--text)';desc='Sentimento neutro. Equilíbrio entre compradores e vendedores. Boa hora para estudar e preparar sua lista de ativos favoritos.';}
-    else if(val<=75){color='var(--gold-b)';desc='Ganância crescente. O mercado está otimista. Cuidado com posições novas — preços podem estar esticados. <b>Realize lucros parciais se tiver posições abertas.</b>';}
-    else{color='var(--red-b)';desc='<b>Ganância extrema.</b> Todo mundo quer comprar. Este é historicamente o momento mais perigoso — a euforia precede as maiores correções. Warren Buffett diria: "seja com medo quando todos são gananciosos."';}
+    if(val<=20){color='var(--red-b)';desc='Pânico extremo. Historicamente, esse nível precede recuperações significativas. <b>Comprar no pânico exige coragem — mas é onde surgem as melhores oportunidades.</b>';}
+    else if(val<=45){color='var(--gold-b)';desc='Mercado com medo. Bons ativos podem estar sendo vendidos por emoção, criando distorções de preço.';}
+    else if(val<=55){color='var(--text)';desc='Sentimento neutro. Equilíbrio entre compradores e vendedores.';}
+    else if(val<=75){color='var(--gold-b)';desc='Ganância crescente. Cuidado com posições novas — preços podem estar esticados.';}
+    else{color='var(--red-b)';desc='<b>Ganância extrema.</b> Todo mundo quer comprar. Historicamente o momento mais perigoso.';}
 
     const history=data.data.slice(0,7).reverse().map(d=>{
       const v=+d.value;const cls=v<=45?'dn':v<=55?'':v<=75?'neu':'dn';
@@ -754,21 +1215,21 @@ async function loadFearGreed() {
       </div>
       <div class="fng-learn">
         <b>📚 O que é o Fear &amp; Greed Index?</b><br>
-        Criado pela Alternative.me, combina volatilidade, volume, redes sociais, pesquisas e dominância do Bitcoin para gerar um número de 0 a 100. É o <strong>termômetro emocional do mercado</strong>. Traders experientes usam esse índice de forma contrária ao instinto: quando está baixo (pânico), consideram comprar. Quando está alto (euforia), consideram vender. A lógica: se todo mundo já comprou, quem vai comprar depois para o preço subir mais?
+        Criado pela Alternative.me, combina volatilidade, volume, redes sociais, pesquisas e dominância do Bitcoin para gerar um número de 0 a 100. É o <strong>termômetro emocional do mercado</strong>. Traders experientes usam de forma contrária ao instinto: quando baixo (pânico), consideram comprar. Quando alto (euforia), consideram vender.
       </div>`;
   } catch(e){wrap.innerHTML='<div class="error-box">⚠️ Não foi possível carregar Fear &amp; Greed Index.</div>';}
 }
 
 // ═══════════════════════════════════════════════
-//  NOTÍCIAS RSS
+//  NOTÍCIAS
 // ═══════════════════════════════════════════════
 async function loadNoticias() {
   const wrap=document.getElementById('noticiasWrap');
   const FEEDS=[
-    {name:'G1 Globo',   url:'https://g1.globo.com/dynamo/rss2.xml'},
-    {name:'CoinDesk',   url:'https://www.coindesk.com/arc/outboundfeeds/rss/'},
-    {name:'CryptoPanic', url:'https://cryptopanic.com/news/rss/'},
-    {name:'Decrypt',    url:'https://decrypt.co/feed'},
+    {name:'G1 Globo',url:'https://g1.globo.com/dynamo/rss2.xml'},
+    {name:'CoinDesk',url:'https://www.coindesk.com/arc/outboundfeeds/rss/'},
+    {name:'CryptoPanic',url:'https://cryptopanic.com/news/rss/'},
+    {name:'Decrypt',url:'https://decrypt.co/feed'},
   ];
   const PROXY='https://api.rss2json.com/v1/api.json?rss_url=';
   const all=[];
@@ -784,13 +1245,8 @@ async function loadNoticias() {
     } catch(e){}
   }));
   if(!all.length){
-    wrap.innerHTML=`<div class="info-box">⚠️ Os feeds RSS estão temporariamente indisponíveis (isso acontece às vezes com o proxy gratuito). Acesse diretamente:<br><br>
-      🔗 <a href="https://coindesk.com" target="_blank">CoinDesk</a> · 
-      <a href="https://decrypt.co" target="_blank">Decrypt</a> · 
-      <a href="https://cryptopanic.com" target="_blank">CryptoPanic</a> · 
-      <a href="https://g1.globo.com/economia" target="_blank">G1 Economia</a> · 
-      <a href="https://brazilianbusiness.com.br" target="_blank">Brazilian Business</a>
-    </div>`;
+    wrap.innerHTML=`<div class="info-box">⚠️ Feeds RSS temporariamente indisponíveis.<br><br>
+      🔗 <a href="https://coindesk.com" target="_blank">CoinDesk</a> · <a href="https://decrypt.co" target="_blank">Decrypt</a> · <a href="https://cryptopanic.com" target="_blank">CryptoPanic</a></div>`;
     return;
   }
   all.sort((a,b)=>b.date-a.date);
@@ -798,20 +1254,15 @@ async function loadNoticias() {
   const DN=['crash','dump','drop','ban','hack','fall','bear','sell','restrict','collapse','fraud'];
   wrap.innerHTML=all.slice(0,16).map(n=>{
     const tl=n.title.toLowerCase();
-    const isUp=UP.some(k=>tl.includes(k)), isDn=DN.some(k=>tl.includes(k));
+    const isUp=UP.some(k=>tl.includes(k)),isDn=DN.some(k=>tl.includes(k));
     const badge=isUp?`<span class="news-impact ni-up">⬆ Potencial Positivo</span>`:isDn?`<span class="news-impact ni-dn">⬇ Potencial Negativo</span>`:'';
     const time=n.date.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-    return `<div class="news-card">
-      <div class="news-source">${n.source}</div>
-      <div class="news-title"><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a></div>
-      <div class="news-desc">${n.desc}</div>
-      <div class="news-footer">${badge}<span class="news-time">${time}</span></div>
-    </div>`;
+    return `<div class="news-card"><div class="news-source">${n.source}</div><div class="news-title"><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a></div><div class="news-desc">${n.desc}</div><div class="news-footer">${badge}<span class="news-time">${time}</span></div></div>`;
   }).join('');
 }
 
 // ═══════════════════════════════════════════════
-//  GLOBAL (BTC DOM)
+//  GLOBAL
 // ═══════════════════════════════════════════════
 async function loadGlobal() {
   try {
@@ -828,38 +1279,31 @@ const VELAS=[
   {nome:'Martelo',sinal:'COMPRAR',cor:'c-buy',
    svg:`<svg width="38" height="76"><line x1="19" y1="4" x2="19" y2="18" stroke="#27ae60" stroke-width="2"/><rect x="11" y="18" width="16" height="13" rx="1" fill="#27ae60"/><line x1="19" y1="31" x2="19" y2="72" stroke="#27ae60" stroke-width="2.5"/></svg>`,
    desc:'Corpo pequeno no topo, sombra longa embaixo. O preço tentou cair muito mas voltou forte.',
-   tip:'<b>Após uma queda:</b> compradores reagiram no fundo. Sinal clássico de reversão de alta. Mais confiável quando aparece após 3+ sessões de queda.'},
+   tip:'<b>Após uma queda:</b> compradores reagiram no fundo. Sinal clássico de reversão de alta.'},
   {nome:'Estrela Cadente',sinal:'VENDER',cor:'c-sell',
    svg:`<svg width="38" height="76"><line x1="19" y1="4" x2="19" y2="44" stroke="#e74c3c" stroke-width="2.5"/><rect x="11" y="44" width="16" height="13" rx="1" fill="#e74c3c"/><line x1="19" y1="57" x2="19" y2="64" stroke="#e74c3c" stroke-width="2"/></svg>`,
    desc:'Sombra longa em cima, corpo pequeno embaixo. Tentou subir forte mas vendedores derrubaram.',
-   tip:'<b>Após uma alta:</b> vendedores assumiram o controle no topo. Hora de avaliar saída ou reduzir posição.'},
+   tip:'<b>Após uma alta:</b> vendedores assumiram o controle no topo.'},
   {nome:'Doji',sinal:'AGUARDAR',cor:'c-hold',
    svg:`<svg width="38" height="76"><line x1="19" y1="4" x2="19" y2="37" stroke="#c8922a" stroke-width="2"/><rect x="5" y="37" width="28" height="3" rx="1" fill="#c8922a"/><line x1="19" y1="40" x2="19" y2="72" stroke="#c8922a" stroke-width="2"/></svg>`,
    desc:'Abertura e fechamento quase iguais. Empate total entre compradores e vendedores.',
-   tip:'<b>Indecisão.</b> Não tome decisão com base nessa vela — espere a próxima confirmar a direção.'},
+   tip:'<b>Indecisão.</b> Espere a próxima vela confirmar a direção.'},
   {nome:'Vela Verde Forte',sinal:'COMPRAR',cor:'c-buy',
    svg:`<svg width="38" height="76"><line x1="19" y1="4" x2="19" y2="11" stroke="#27ae60" stroke-width="2"/><rect x="11" y="11" width="16" height="52" rx="1" fill="#27ae60"/><line x1="19" y1="63" x2="19" y2="72" stroke="#27ae60" stroke-width="2"/></svg>`,
-   desc:'Corpo verde grande. Compradores dominaram o período do início ao fim.',
-   tip:'<b>Momentum forte.</b> Com volume alto confirma tendência. Mas não compre no topo da vela — aguarde pequena retração.'},
+   desc:'Corpo verde grande. Compradores dominaram do início ao fim.',
+   tip:'<b>Momentum forte.</b> Com volume alto confirma tendência.'},
   {nome:'Vela Vermelha Forte',sinal:'VENDER',cor:'c-sell',
    svg:`<svg width="38" height="76"><line x1="19" y1="4" x2="19" y2="11" stroke="#e74c3c" stroke-width="2"/><rect x="11" y="11" width="16" height="52" rx="1" fill="#e74c3c"/><line x1="19" y1="63" x2="19" y2="72" stroke="#e74c3c" stroke-width="2"/></svg>`,
-   desc:'Corpo vermelho grande. Vendedores controlaram sem resistência significativa.',
-   tip:'<b>Não tente pegar a faca caindo.</b> Aguarde estabilização. Entrar contra um candle assim é um dos erros mais comuns de iniciantes.'},
+   desc:'Corpo vermelho grande. Vendedores controlaram sem resistência.',
+   tip:'<b>Não tente pegar a faca caindo.</b> Aguarde estabilização.'},
   {nome:'Engolfo de Alta',sinal:'COMPRAR',cor:'c-buy',
    svg:`<svg width="38" height="76"><rect x="14" y="24" width="12" height="18" rx="1" fill="#e74c3c" opacity="0.55"/><rect x="9" y="10" width="20" height="52" rx="1" fill="#27ae60"/></svg>`,
-   desc:'Vela verde que "engole" completamente a vermelha anterior. Reversão poderosa.',
-   tip:'<b>Um dos sinais mais confiáveis.</b> A força dos compradores superou toda a venda anterior em um único período. Traders experientes aguardam exatamente esse padrão.'},
+   desc:'Vela verde que "engole" completamente a vermelha anterior.',
+   tip:'<b>Um dos sinais mais confiáveis.</b> A força dos compradores superou toda a venda anterior.'},
 ];
-
 function renderVelas(){
   document.getElementById('velasWrap').innerHTML=VELAS.map(v=>`
-    <div class="candle-card">
-      <div class="c-svg">${v.svg}</div>
-      <div class="c-name">${v.nome}</div>
-      <span class="c-pill ${v.cor}">${v.sinal}</span>
-      <div class="c-desc">${v.desc}</div>
-      <div class="c-tip">💬 ${v.tip}</div>
-    </div>`).join('');
+    <div class="candle-card"><div class="c-svg">${v.svg}</div><div class="c-name">${v.nome}</div><span class="c-pill ${v.cor}">${v.sinal}</span><div class="c-desc">${v.desc}</div><div class="c-tip">💬 ${v.tip}</div></div>`).join('');
 }
 
 // ═══════════════════════════════════════════════
@@ -867,357 +1311,188 @@ function renderVelas(){
 // ═══════════════════════════════════════════════
 const GLOSS=[
   {t:'RSI',d:'Índice de Força Relativa (0–100). Mede se o ativo está caro ou barato em relação ao histórico.',e:'< 30 = oportunidade histórica. > 70 = risco elevado.'},
-  {t:'Suporte',d:'Preço onde o ativo "bate no chão" e historicamente sobe. Zona de compra dos traders.',e:'Quanto mais vezes um suporte foi respeitado, mais forte ele é.'},
-  {t:'Resistência',d:'Preço onde o ativo "bate no teto" e historicamente cai. Zona onde vendedores aparecem.',e:'Quando o preço quebra uma resistência, ela vira suporte.'},
+  {t:'Suporte',d:'Preço onde o ativo "bate no chão" e historicamente sobe.',e:'Quanto mais vezes respeitado, mais forte ele é.'},
+  {t:'Resistência',d:'Preço onde o ativo "bate no teto" e historicamente cai.',e:'Quando o preço quebra uma resistência, ela vira suporte.'},
   {t:'Média Móvel (MA)',d:'Média dos últimos N preços de fechamento. Suaviza o ruído e revela a tendência real.',e:'MA9 acima MA21 = tendência de alta. Abaixo = tendência de baixa.'},
-  {t:'MACD',d:'Diferença entre EMA12 e EMA26. Mostra força e direção do momentum do mercado.',e:'Histograma positivo = compradores no controle. Negativo = vendedores.'},
-  {t:'Bollinger Bands',d:'Duas bandas estatísticas (2 desvios padrão) ao redor da MA20. Mostra extremos de preço.',e:'Preço na banda inferior = extremo estatístico. Na superior = outro extremo.'},
-  {t:'Golden Cross',d:'MA rápida cruza ACIMA da MA lenta. Um dos sinais mais fortes de tendência de alta.',e:'Muitos fundos e algoritmos compram automaticamente no Golden Cross.'},
-  {t:'Death Cross',d:'MA rápida cruza ABAIXO da MA lenta. Sinal de tendência de baixa.',e:'O oposto do Golden Cross. Sinal para cautela ou saída de posições.'},
-  {t:'Volume',d:'Quantidade de dinheiro negociado. Confirma ou invalida movimentos de preço.',e:'Alta com volume alto = confiável. Sem volume = suspeite.'},
-  {t:'Stop Loss',d:'Ordem automática de venda se o preço cair ao seu limite definido. Protege capital.',e:'Regra de ouro: nunca entre em uma operação sem stop loss definido.'},
-  {t:'Dom. BTC',d:'Porcentagem do Bitcoin no valor total do mercado cripto.',e:'> 60%: mercado conservador, fica em BTC. < 50%: altcoins em alta (altseason).'},
-  {t:'Altseason',d:'Período em que as altcoins sobem mais que o Bitcoin, geralmente após BTC se estabilizar.',e:'Sinais: dominância BTC caindo + volume alto nas altcoins.'},
-  {t:'Liquidação',d:'Posição alavancada fechada forçosamente por falta de margem. Causa quedas repentinas.',e:'Grandes liquidações em cascata causam quedas de 10%+ em minutos.'},
-  {t:'HODL',d:'Estratégia de segurar o ativo por longo prazo, ignorando a volatilidade de curto prazo.',e:'Para quem acredita no projeto. Exige paciência e convicção.'},
+  {t:'MACD',d:'Diferença entre EMA12 e EMA26. Mostra força e direção do momentum.',e:'Histograma positivo = compradores. Negativo = vendedores.'},
+  {t:'Bollinger Bands',d:'Duas bandas estatísticas ao redor da MA20. Mostra extremos de preço.',e:'Preço na banda inferior = extremo estatístico.'},
+  {t:'Golden Cross',d:'MA rápida cruza ACIMA da MA lenta. Sinal forte de tendência de alta.',e:'Muitos fundos e algoritmos compram automaticamente no Golden Cross.'},
+  {t:'Death Cross',d:'MA rápida cruza ABAIXO da MA lenta. Sinal de tendência de baixa.',e:'O oposto do Golden Cross.'},
+  {t:'Volume',d:'Quantidade de dinheiro negociado. Confirma ou invalida movimentos.',e:'Alta com volume alto = confiável. Sem volume = suspeite.'},
+  {t:'Stop Loss',d:'Ordem automática de venda se o preço cair ao limite definido.',e:'Regra de ouro: nunca entre em operação sem stop loss.'},
+  {t:'Dom. BTC',d:'Porcentagem do Bitcoin no valor total do mercado cripto.',e:'> 60%: mercado conservador. < 50%: altseason.'},
+  {t:'Take Profit',d:'Ordem de venda ao atingir o lucro alvo. Realiza ganhos sem esperar.',e:'O bot realiza 50% da posição ao atingir +15% de lucro.'},
+  {t:'Liquidação',d:'Posição alavancada fechada forçosamente por falta de margem.',e:'Grandes liquidações causam quedas de 10%+ em minutos.'},
+  {t:'HODL',d:'Estratégia de segurar o ativo por longo prazo, ignorando a volatilidade.',e:'Para quem acredita no projeto. Exige paciência e convicção.'},
 ];
-
 function renderGlossario(){
   document.getElementById('glossWrap').innerHTML=GLOSS.map(g=>`
-    <div class="gcard">
-      <div class="g-term">${g.t}</div>
-      <div class="g-def">${g.d}</div>
-      <div class="g-ex">→ ${g.e}</div>
-    </div>`).join('');
+    <div class="gcard"><div class="g-term">${g.t}</div><div class="g-def">${g.d}</div><div class="g-ex">→ ${g.e}</div></div>`).join('');
 }
 
 // ═══════════════════════════════════════════════
-//  COMO CALCULAR
+//  CÁLCULOS
 // ═══════════════════════════════════════════════
 function renderCalculos(){
   const cards=[
-    {title:'📐 RSI — Índice de Força Relativa',body:`
-      O RSI foi criado por J. Welles Wilder em 1978. É um dos indicadores mais usados no mundo — e certamente estava no arsenal do seu pai.<br><br>
-      <b>Passo a passo:</b><br>
-      1. Para cada período, calcule a diferença entre fechamento atual e anterior<br>
-      2. Separe os movimentos positivos (ganhos) dos negativos (perdas)<br>
-      3. Calcule a média dos ganhos e das perdas dos últimos <b>14 períodos</b><br>
-      4. <b>RS = Média dos Ganhos ÷ Média das Perdas</b><br>
-      5. <b>RSI = 100 − (100 ÷ (1 + RS))</b><br><br>
-      O resultado sempre fica entre 0 e 100.<br>
-      <span class="up">▸ Abaixo de 30</span>: mercado vendeu além do razoável → possível compra<br>
-      <span class="dn">▸ Acima de 70</span>: mercado comprou além do razoável → possível venda<br>
-      <span class="neu">▸ Entre 40–60</span>: zona neutra, sem sinal claro`},
-    {title:'📊 Médias Móveis (MA) e Cruzamentos',body:`
-      Médias Móveis são a base de quase toda análise técnica — simples e poderosas.<br><br>
-      <b>MA9</b>: soma os últimos 9 fechamentos e divide por 9. Reflete o curto prazo.<br>
-      <b>MA21</b>: mesma lógica com 21 períodos. Reflete o médio prazo.<br>
-      <b>MA50</b>: com 50 períodos. Usado para avaliar tendência de médio-longo prazo.<br><br>
-      <b>Por que usar duas médias?</b> O cruzamento entre elas é o sinal:<br>
-      <span class="up">▸ MA9 cruza ACIMA da MA21</span> = "Golden Cross" local = sinal de alta<br>
-      <span class="dn">▸ MA9 cruza ABAIXO da MA21</span> = "Death Cross" local = sinal de baixa<br><br>
-      Preço acima da MA50 = bull market local. Abaixo = bear market local.`},
-    {title:'⚡ MACD — Convergência e Divergência de Médias Móveis',body:`
-      MACD mede a diferença entre duas Médias Móveis Exponenciais (EMA). A EMA dá mais peso aos preços recentes.<br><br>
-      <b>Fórmula:</b><br>
-      · MACD Line = EMA(12) − EMA(26)<br>
-      · Signal Line = EMA(9) do MACD<br>
-      · Histograma = MACD Line − Signal Line<br><br>
-      <span class="up">▸ Histograma positivo e crescente</span>: compradores estão no controle<br>
-      <span class="dn">▸ Histograma negativo e decrescente</span>: vendedores estão no controle<br><br>
-      <b>Divergência:</b> preço faz nova máxima, mas MACD não acompanha → sinal de enfraquecimento da tendência. Esse é um dos sinais mais sofisticados que traders experientes usam.`},
-    {title:'📏 Bandas de Bollinger',body:`
-      Criadas por John Bollinger nos anos 80. Mostram a <b>volatilidade estatística</b> do mercado.<br><br>
-      <b>Como calcular:</b><br>
-      1. Banda do Meio = MA(20) — média dos últimos 20 fechamentos<br>
-      2. Calcule o Desvio Padrão dos mesmos 20 períodos<br>
-      3. <b>Banda Superior</b> = MA20 + (2 × Desvio Padrão)<br>
-      4. <b>Banda Inferior</b> = MA20 − (2 × Desvio Padrão)<br><br>
-      Estatisticamente, o preço fica dentro das bandas <b>95% do tempo</b>. Quando sai, tende a voltar.<br>
-      <span class="up">▸ Preço na Banda Inferior</span>: extremo estatístico → possível compra<br>
-      <span class="dn">▸ Preço na Banda Superior</span>: extremo estatístico → possível venda<br>
-      <span class="neu">▸ Bandas se contraindo</span>: volatilidade baixa → movimento forte se aproximando`},
+    {title:'📐 RSI — Índice de Força Relativa',body:`O RSI foi criado por J. Welles Wilder em 1978. É um dos indicadores mais usados no mundo.<br><br><b>Passo a passo:</b><br>1. Para cada período, calcule a diferença entre fechamento atual e anterior<br>2. Separe os movimentos positivos (ganhos) dos negativos (perdas)<br>3. Calcule a média dos ganhos e das perdas dos últimos <b>14 períodos</b><br>4. <b>RS = Média dos Ganhos ÷ Média das Perdas</b><br>5. <b>RSI = 100 − (100 ÷ (1 + RS))</b><br><br><span class="up">▸ Abaixo de 30</span>: possível compra · <span class="dn">▸ Acima de 70</span>: possível venda`},
+    {title:'📊 Médias Móveis (MA)',body:`<b>MA9</b>: últimos 9 fechamentos ÷ 9 · <b>MA21</b>: 21 períodos · <b>MA50</b>: 50 períodos<br><br><span class="up">▸ MA9 cruza ACIMA MA21</span> = "Golden Cross" = sinal de alta<br><span class="dn">▸ MA9 cruza ABAIXO MA21</span> = "Death Cross" = sinal de baixa`},
+    {title:'⚡ MACD',body:`MACD Line = EMA(12) − EMA(26) · Signal Line = EMA(9) do MACD · Histograma = MACD − Signal<br><br><span class="up">▸ Histograma positivo</span>: compradores no controle · <span class="dn">▸ Negativo</span>: vendedores no controle`},
+    {title:'📏 Bandas de Bollinger',body:`Banda Meio = MA(20) · Superior = MA20 + (2 × Desvio Padrão) · Inferior = MA20 − (2 × Desvio Padrão)<br><br>Preço fica dentro das bandas <b>95% do tempo</b>. Quando sai, tende a voltar.<br><span class="up">▸ Preço na Banda Inferior</span>: extremo → possível compra · <span class="dn">▸ Na Superior</span>: extremo → possível venda`},
   ];
-  document.getElementById('calculosWrap').innerHTML=cards.map(c=>`
-    <div class="learn-card">
-      <div class="learn-card-title">${c.title}</div>
-      <div class="learn-body">${c.body}</div>
-    </div>`).join('');
+  document.getElementById('calculosWrap').innerHTML=cards.map(c=>`<div class="learn-card"><div class="learn-card-title">${c.title}</div><div class="learn-body">${c.body}</div></div>`).join('');
 }
-
 
 // ═══════════════════════════════════════════════
-//  CARTEIRA — SIMULADOR
+//  CARTEIRA MANUAL
 // ═══════════════════════════════════════════════
-const STORAGE_KEY = 'mentor_crypto_portfolio_v1';
-const INITIAL_CASH = 1000;
+const STORAGE_KEY='mentor_crypto_portfolio_v1';
+const INITIAL_CASH=1000;
 
-function loadPortfolio() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch(e) {}
-  return { cash: INITIAL_CASH, holdings: {}, history: [{t: Date.now(), v: INITIAL_CASH}], trades: [] };
+function loadPortfolio(){
+  try{const r=localStorage.getItem(STORAGE_KEY);if(r) return JSON.parse(r);}catch(e){}
+  return{cash:INITIAL_CASH,holdings:{},history:[{t:Date.now(),v:INITIAL_CASH}],trades:[]};
+}
+function savePortfolio(p){localStorage.setItem(STORAGE_KEY,JSON.stringify(p));}
+function getPortfolioValue(p,prices){
+  let t=p.cash;
+  for(const [s,h] of Object.entries(p.holdings)) t+=h.qty*(prices[s]||0);
+  return t;
 }
 
-function savePortfolio(p) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
-}
-
-function getPortfolioValue(p, prices) {
-  let total = p.cash;
-  for (const [sym, h] of Object.entries(p.holdings)) {
-    const price = prices[sym] || 0;
-    total += h.qty * price;
-  }
-  return total;
-}
-
-// current live prices cache
-let livePrices = {};
-
-function executeTrade(sym, action, dollars) {
-  const p = loadPortfolio();
-  const price = livePrices[sym];
-  if (!price) return { ok: false, msg: 'Preço não disponível. Aguarde atualização.' };
-
-  dollars = parseFloat(dollars);
-  if (!dollars || dollars <= 0) return { ok: false, msg: 'Digite um valor válido.' };
-
-  if (action === 'COMPRAR') {
-    if (dollars > p.cash) return { ok: false, msg: `Saldo insuficiente. Você tem $${p.cash.toFixed(2)} disponível.` };
-    const qty = dollars / price;
-    p.cash -= dollars;
-    if (!p.holdings[sym]) p.holdings[sym] = { qty: 0, avgPrice: 0, invested: 0 };
-    const h = p.holdings[sym];
-    h.invested = (h.invested || 0) + dollars;
-    h.avgPrice = (h.avgPrice * h.qty + price * qty) / (h.qty + qty);
-    h.qty += qty;
-    p.trades.push({ date: new Date().toLocaleString('pt-BR'), sym, action: 'COMPRA', qty, price, dollars, note: `${sym} a $${price.toFixed(4)}` });
-    const total = getPortfolioValue(p, livePrices);
-    p.history.push({ t: Date.now(), v: total });
+function executeTrade(sym,action,dollars){
+  const p=loadPortfolio(),price=livePrices[sym];
+  if(!price) return{ok:false,msg:'Preço não disponível. Aguarde atualização.'};
+  dollars=parseFloat(dollars);
+  if(!dollars||dollars<=0) return{ok:false,msg:'Digite um valor válido.'};
+  if(action==='COMPRAR'){
+    if(dollars>p.cash) return{ok:false,msg:`Saldo insuficiente. Você tem $${p.cash.toFixed(2)}.`};
+    const qty=dollars/price;
+    p.cash-=dollars;
+    if(!p.holdings[sym]) p.holdings[sym]={qty:0,avgPrice:0,invested:0};
+    const h=p.holdings[sym];
+    h.invested=(h.invested||0)+dollars;
+    h.avgPrice=(h.avgPrice*h.qty+price*qty)/(h.qty+qty);
+    h.qty+=qty;
+    p.trades.push({date:new Date().toLocaleString('pt-BR'),sym,action:'COMPRA',qty,price,dollars});
+    p.history.push({t:Date.now(),v:getPortfolioValue(p,livePrices)});
     savePortfolio(p);
-    return { ok: true, msg: `✅ Comprou ${qty.toFixed(6)} ${sym} por $${dollars.toFixed(2)}` };
+    return{ok:true,msg:`✅ Comprou ${qty.toFixed(6)} ${sym} por $${dollars.toFixed(2)}`};
   }
-
-  if (action === 'VENDER') {
-    const h = p.holdings[sym];
-    if (!h || h.qty <= 0) return { ok: false, msg: `Você não possui ${sym} na carteira.` };
-    const maxDollars = h.qty * price;
-    if (dollars > maxDollars * 1.001) return { ok: false, msg: `Você tem apenas $${maxDollars.toFixed(2)} em ${sym}.` };
-    const qty = Math.min(dollars / price, h.qty);
-    const received = qty * price;
-    p.cash += received;
-    h.qty -= qty;
-    h.invested = Math.max(0, (h.invested || 0) - dollars);
-    if (h.qty < 0.000001) delete p.holdings[sym];
-    p.trades.push({ date: new Date().toLocaleString('pt-BR'), sym, action: 'VENDA', qty, price, dollars: received, note: `${sym} a $${price.toFixed(4)}` });
-    const total = getPortfolioValue(p, livePrices);
-    p.history.push({ t: Date.now(), v: total });
+  if(action==='VENDER'){
+    const h=p.holdings[sym];
+    if(!h||h.qty<=0) return{ok:false,msg:`Você não possui ${sym}.`};
+    const maxDollars=h.qty*price;
+    if(dollars>maxDollars*1.001) return{ok:false,msg:`Você tem apenas $${maxDollars.toFixed(2)} em ${sym}.`};
+    const qty=Math.min(dollars/price,h.qty);
+    const received=qty*price;
+    p.cash+=received;
+    h.qty-=qty;
+    h.invested=Math.max(0,(h.invested||0)-dollars);
+    if(h.qty<0.000001) delete p.holdings[sym];
+    p.trades.push({date:new Date().toLocaleString('pt-BR'),sym,action:'VENDA',qty,price,dollars:received});
+    p.history.push({t:Date.now(),v:getPortfolioValue(p,livePrices)});
     savePortfolio(p);
-    return { ok: true, msg: `✅ Vendeu ${qty.toFixed(6)} ${sym} — recebeu $${received.toFixed(2)}` };
+    return{ok:true,msg:`✅ Vendeu ${qty.toFixed(6)} ${sym} — recebeu $${received.toFixed(2)}`};
   }
-  return { ok: false, msg: 'Ação desconhecida.' };
+  return{ok:false,msg:'Ação desconhecida.'};
 }
 
-function renderTradeBox(s) {
-  const isBuy = s.action === 'COMPRAR';
-  const btnCls = isBuy ? 'buy' : 'sell';
-  const btnLabel = isBuy ? '💰 Comprar' : '📤 Vender';
-  const sym = s.coin.sym;
-  const p = loadPortfolio();
-  let hint = '';
-  if (isBuy) hint = `Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`;
-  else {
-    const h = p.holdings[sym];
-    const val = h ? (h.qty * (livePrices[sym] || 0)).toFixed(2) : '0.00';
-    hint = `Você tem <b>$${val}</b> em ${sym}`;
-  }
+function renderTradeBox(s){
+  const isBuy=s.action==='COMPRAR';
+  const sym=s.coin.sym;
+  const p=loadPortfolio();
+  let hint=isBuy?`Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`:'';
+  if(!isBuy){const h=p.holdings[sym];const val=h?(h.qty*(livePrices[sym]||0)).toFixed(2):'0.00';hint=`Você tem <b>$${val}</b> em ${sym}`;}
   return `<div class="trade-box">
-    <div class="trade-box-title">🎮 Simular Operação</div>
+    <div class="trade-box-title">🎮 Simular Operação (Carteira Manual)</div>
     <div class="trade-row">
       <input class="trade-input" type="number" min="1" placeholder="Valor em $" id="trade-input-${sym}" onkeydown="if(event.key==='Enter')doTrade('${sym}','${s.action}')">
-      <button class="trade-btn ${btnCls}" onclick="doTrade('${sym}','${s.action}')">${btnLabel}</button>
+      <button class="trade-btn ${isBuy?'buy':'sell'}" onclick="doTrade('${sym}','${s.action}')">${isBuy?'💰 Comprar':'📤 Vender'}</button>
     </div>
     <div class="trade-hint" id="trade-hint-${sym}">${hint}</div>
     <div class="trade-feedback" id="trade-fb-${sym}"></div>
   </div>`;
 }
 
-function doTrade(sym, action) {
-  const input = document.getElementById('trade-input-' + sym);
-  const fb = document.getElementById('trade-fb-' + sym);
-  const hint = document.getElementById('trade-hint-' + sym);
-  if (!input) return;
-  const result = executeTrade(sym, action, input.value);
-  fb.textContent = result.msg;
-  fb.className = 'trade-feedback ' + (result.ok ? 'ok' : 'err');
-  if (result.ok) {
-    input.value = '';
-    // refresh hint
-    const p = loadPortfolio();
-    if (action === 'COMPRAR') hint.innerHTML = `Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`;
-    else {
-      const h = p.holdings[sym];
-      const val = h ? (h.qty * (livePrices[sym] || 0)).toFixed(2) : '0.00';
-      hint.innerHTML = `Você tem <b>$${val}</b> em ${sym}`;
-    }
-    // update badge
-    const badge = document.getElementById('carteiraBadge');
-    if (badge) badge.style.display = '';
-    // if carteira panel open, refresh
-    if (document.getElementById('panel-carteira').classList.contains('active')) renderCarteira();
+function doTrade(sym,action){
+  const input=document.getElementById('trade-input-'+sym);
+  const fb=document.getElementById('trade-fb-'+sym);
+  const hint=document.getElementById('trade-hint-'+sym);
+  if(!input) return;
+  const result=executeTrade(sym,action,input.value);
+  fb.textContent=result.msg;
+  fb.className='trade-feedback '+(result.ok?'ok':'err');
+  if(result.ok){
+    input.value='';
+    const p=loadPortfolio();
+    if(action==='COMPRAR') hint.innerHTML=`Saldo disponível: <b>$${p.cash.toFixed(2)}</b>`;
+    else{const h=p.holdings[sym];const val=h?(h.qty*(livePrices[sym]||0)).toFixed(2):'0.00';hint.innerHTML=`Você tem <b>$${val}</b> em ${sym}`;}
+    document.getElementById('carteiraBadge').style.display='';
+    if(document.getElementById('panel-carteira').classList.contains('active')) renderCarteira();
   }
 }
 
-function renderCarteira() {
-  const wrap = document.getElementById('carteiraWrap');
-  if (!wrap) return;
-  const p = loadPortfolio();
-  const total = getPortfolioValue(p, livePrices);
-  const pnl = total - INITIAL_CASH;
-  const pnlPct = (pnl / INITIAL_CASH * 100);
-  const pnlCls = pnl >= 0 ? 'up' : 'dn';
-  const pnlSign = pnl >= 0 ? '+' : '';
+function renderCarteira(){
+  const wrap=document.getElementById('carteiraWrap');if(!wrap) return;
+  const p=loadPortfolio();
+  const total=getPortfolioValue(p,livePrices);
+  const pnl=total-INITIAL_CASH;const pnlPct=(pnl/INITIAL_CASH*100);
+  const pnlCls=pnl>=0?'up':'dn',pnlSign=pnl>=0?'+':'';
+  const holdings=Object.entries(p.holdings).filter(([,h])=>h.qty>0.000001);
+  const holdHtml=holdings.length?'<div class="holdings-grid">'+holdings.map(([sym,h])=>{
+    const price=livePrices[sym]||0;const value=h.qty*price;
+    const pnlH=value-(h.invested||0);const pnlHPct=h.invested>0?(pnlH/h.invested*100):0;
+    const cls=pnlH>=0?'up':'dn';const sign=pnlH>=0?'+':'';
+    return `<div class="holding-card"><div class="hc-top"><span class="hc-sym">${sym}</span><span class="hc-pnl ${cls}">${sign}$${pnlH.toFixed(2)} (${sign}${pnlHPct.toFixed(1)}%)</span></div><div class="hc-row"><span>Qtd</span><span class="hc-val">${h.qty.toFixed(6)}</span></div><div class="hc-row"><span>Preço médio</span><span class="hc-val">$${h.avgPrice.toFixed(4)}</span></div><div class="hc-row"><span>Valor atual</span><span class="hc-val">$${value.toFixed(2)}</span></div></div>`;
+  }).join('')+'</div>':'<div class="info-box">Nenhuma moeda em carteira. Execute operações nos Sinais Técnicos.</div>';
 
-  // Holdings cards
-  let holdHtml = '';
-  const holdings = Object.entries(p.holdings).filter(([,h]) => h.qty > 0.000001);
-  if (holdings.length === 0) {
-    holdHtml = '<div class="info-box">Nenhuma moeda em carteira ainda. Execute suas primeiras operações nos <b>Sinais Técnicos</b>.</div>';
-  } else {
-    holdHtml = '<div class="holdings-grid">' + holdings.map(([sym, h]) => {
-      const price = livePrices[sym] || 0;
-      const value = h.qty * price;
-      const pnlH = value - (h.invested || 0);
-      const pnlHPct = h.invested > 0 ? (pnlH / h.invested * 100) : 0;
-      const cls = pnlH >= 0 ? 'up' : 'dn';
-      const sign = pnlH >= 0 ? '+' : '';
-      return `<div class="holding-card">
-        <div class="hc-top"><span class="hc-sym">${sym}</span><span class="hc-pnl ${cls}">${sign}$${pnlH.toFixed(2)} (${sign}${pnlHPct.toFixed(1)}%)</span></div>
-        <div class="hc-row"><span>Quantidade</span><span class="hc-val">${h.qty.toFixed(6)}</span></div>
-        <div class="hc-row"><span>Preço médio</span><span class="hc-val">$${h.avgPrice.toFixed(4)}</span></div>
-        <div class="hc-row"><span>Valor atual</span><span class="hc-val">$${value.toFixed(2)}</span></div>
-        <div class="hc-row"><span>Investido</span><span class="hc-val">$${(h.invested||0).toFixed(2)}</span></div>
-      </div>`;
-    }).join('') + '</div>';
-  }
+  const hist=p.history.slice(-60);
+  const chartHtml=hist.length>1?renderLineChart(hist):'';
+  const tradesHtml=p.trades.length?`<div class="sec-title" style="font-size:1rem;margin-bottom:10px">📋 Histórico</div><div style="overflow-x:auto"><table class="coin-table"><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th>Valor</th></tr></thead><tbody>${p.trades.slice().reverse().slice(0,20).map(t=>`<tr><td style="color:var(--dim);font-size:0.65rem">${t.date}</td><td><span class="coin-sym">${t.sym}</span></td><td class="${t.action==='COMPRA'?'up':'dn'}" style="font-weight:700">${t.action}</td><td class="mono-val">$${t.dollars.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:'' ;
 
-  // Chart
-  const hist = p.history.slice(-60);
-  const chartHtml = hist.length > 1 ? renderLineChart(hist) : '<div style="color:var(--dim);font-size:0.75rem;padding:20px 0">Faça operações para ver o gráfico.</div>';
-
-  // Trades history (last 10)
-  let tradesHtml = '';
-  if (p.trades.length > 0) {
-    const rows = p.trades.slice().reverse().slice(0, 20).map(t => {
-      const cls = t.action === 'COMPRA' ? 'up' : 'dn';
-      return `<tr>
-        <td style="color:var(--dim);font-size:0.65rem">${t.date}</td>
-        <td><span class="coin-sym">${t.sym}</span></td>
-        <td class="${cls}" style="font-weight:700">${t.action}</td>
-        <td class="mono-val">$${t.dollars.toFixed(2)}</td>
-        <td class="mono-val" style="color:var(--muted)">$${t.price.toFixed(4)}</td>
-      </tr>`;
-    }).join('');
-    tradesHtml = `<div class="sec-title" style="font-size:1rem;margin-bottom:10px">📋 Histórico de Operações</div>
-    <div style="overflow-x:auto"><table class="coin-table"><thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th>Valor</th><th>Preço</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }
-
-  wrap.innerHTML = `
+  wrap.innerHTML=`
     <div class="carteira-hero">
-      <div class="ch-card" style="border-left:3px solid var(--gold-b)">
-        <div class="ch-label">💵 Saldo em Dólares</div>
-        <div class="ch-val" style="color:var(--text)">$${p.cash.toFixed(2)}</div>
-        <div class="ch-sub">disponível para operar</div>
-      </div>
-      <div class="ch-card" style="border-left:3px solid var(--blue-b)">
-        <div class="ch-label">📊 Total da Carteira</div>
-        <div class="ch-val">$${total.toFixed(2)}</div>
-        <div class="ch-sub">dinheiro + moedas</div>
-      </div>
-      <div class="ch-card" style="border-left:3px solid ${pnl >= 0 ? 'var(--green-b)' : 'var(--red-b)'}">
-        <div class="ch-label">📈 Resultado Total</div>
-        <div class="ch-val ${pnlCls}">${pnlSign}$${Math.abs(pnl).toFixed(2)}</div>
-        <div class="ch-sub ${pnlCls}">${pnlSign}${pnlPct.toFixed(2)}% desde o início</div>
-      </div>
+      <div class="ch-card" style="border-left:3px solid var(--gold-b)"><div class="ch-label">💵 Saldo</div><div class="ch-val">$${p.cash.toFixed(2)}</div><div class="ch-sub">disponível</div></div>
+      <div class="ch-card" style="border-left:3px solid var(--blue-b)"><div class="ch-label">📊 Total</div><div class="ch-val">$${total.toFixed(2)}</div><div class="ch-sub">saldo + moedas</div></div>
+      <div class="ch-card" style="border-left:3px solid ${pnl>=0?'var(--green-b)':'var(--red-b)'}"><div class="ch-label">📈 Resultado</div><div class="ch-val ${pnlCls}">${pnlSign}$${Math.abs(pnl).toFixed(2)}</div><div class="ch-sub ${pnlCls}">${pnlSign}${pnlPct.toFixed(2)}%</div></div>
     </div>
-    <div class="chart-wrap">
-      <div class="chart-title">Evolução da Carteira — últimas operações</div>
-      <div class="chart-svg-wrap">${chartHtml}</div>
-    </div>
-    ${holdHtml}
-    ${tradesHtml}
-  `;
+    <div class="chart-wrap"><div class="chart-title">Evolução da Carteira</div><div class="chart-svg-wrap">${chartHtml||'<div style="color:var(--dim);font-size:0.73rem">Faça operações para ver o gráfico.</div>'}</div></div>
+    ${holdHtml}${tradesHtml}`;
 }
 
-function renderLineChart(hist) {
-  const W = 560, H = 140, PAD = { t: 10, r: 10, b: 28, l: 52 };
-  const vals = hist.map(h => h.v);
-  const min = Math.min(...vals) * 0.995;
-  const max = Math.max(...vals) * 1.005;
-  const range = max - min || 1;
-  const iW = W - PAD.l - PAD.r, iH = H - PAD.t - PAD.b;
-  const x = i => PAD.l + (i / (hist.length - 1)) * iW;
-  const y = v => PAD.t + iH - ((v - min) / range) * iH;
-
-  // path
-  const pts = hist.map((h, i) => `${x(i)},${y(h.v)}`).join(' ');
-  const areaBase = PAD.t + iH;
-  const area = `M${x(0)},${areaBase} L${hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' L')} L${x(hist.length-1)},${areaBase} Z`;
-
-  // y-axis labels
-  const steps = 3;
-  const yLabels = Array.from({length: steps+1}, (_,i) => {
-    const v = min + (range * i / steps);
-    const yPos = y(v);
-    return `<text x="${PAD.l - 5}" y="${yPos + 4}" text-anchor="end" fill="#4a6680" font-size="10" font-family="monospace">$${v.toFixed(0)}</text>`;
-  }).join('');
-
-  // x-axis labels (first and last)
-  const fmt2 = t => new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-  const xLabels = `
-    <text x="${x(0)}" y="${H - 4}" text-anchor="middle" fill="#4a6680" font-size="9" font-family="monospace">${fmt2(hist[0].t)}</text>
-    <text x="${x(hist.length-1)}" y="${H - 4}" text-anchor="middle" fill="#4a6680" font-size="9" font-family="monospace">${fmt2(hist[hist.length-1].t)}</text>`;
-
-  const lastY = y(vals[vals.length-1]);
-  const color = vals[vals.length-1] >= INITIAL_CASH ? '#27ae60' : '#e74c3c';
-
+function renderLineChart(hist){
+  const W=560,H=140,PAD={t:10,r:10,b:28,l:52};
+  const vals=hist.map(h=>h.v);
+  const min=Math.min(...vals)*0.995,max=Math.max(...vals)*1.005,range=max-min||1;
+  const iW=W-PAD.l-PAD.r,iH=H-PAD.t-PAD.b;
+  const x=i=>PAD.l+(i/(hist.length-1))*iW,y=v=>PAD.t+iH-((v-min)/range)*iH;
+  const pts=hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' ');
+  const area=`M${x(0)},${PAD.t+iH} L${hist.map((h,i)=>`${x(i)},${y(h.v)}`).join(' L')} L${x(hist.length-1)},${PAD.t+iH} Z`;
+  const lastY=y(vals[vals.length-1]);
+  const color=vals[vals.length-1]>=INITIAL_CASH?'#27ae60':'#e74c3c';
+  const yLabels=Array.from({length:4},(_,i)=>{const v=min+(range*i/3);return `<text x="${PAD.l-5}" y="${y(v)+4}" text-anchor="end" fill="#4a6680" font-size="10" font-family="monospace">$${v.toFixed(0)}</text>`;}).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:280px;display:block">
-    <defs>
-      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
-        <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
-      </linearGradient>
-    </defs>
-    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t + iH}" stroke="#1c2e42" stroke-width="1"/>
-    <line x1="${PAD.l}" y1="${PAD.t + iH}" x2="${PAD.l + iW}" y2="${PAD.t + iH}" stroke="#1c2e42" stroke-width="1"/>
-    <line x1="${PAD.l}" y1="${y(INITIAL_CASH)}" x2="${PAD.l + iW}" y2="${y(INITIAL_CASH)}" stroke="#2a3f55" stroke-width="1" stroke-dasharray="4,3"/>
-    <path d="${area}" fill="url(#chartGrad)"/>
-    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${x(hist.length-1)}" cy="${lastY}" r="4" fill="${color}"/>
-    ${yLabels}${xLabels}
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.25"/><stop offset="100%" stop-color="${color}" stop-opacity="0.02"/></linearGradient></defs>
+    <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${PAD.t+iH}" x2="${PAD.l+iW}" y2="${PAD.t+iH}" stroke="#1c2e42" stroke-width="1"/>
+    <line x1="${PAD.l}" y1="${y(INITIAL_CASH)}" x2="${PAD.l+iW}" y2="${y(INITIAL_CASH)}" stroke="#2a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="${area}" fill="url(#cg)"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(hist.length-1)}" cy="${lastY}" r="4" fill="${color}"/>${yLabels}
   </svg>`;
 }
 
-function resetarCarteira() {
-  if (!confirm('⚠️ Isso apagará toda a carteira e histórico. Começar do zero com $1.000?')) return;
+function resetarCarteira(){
+  if(!confirm('⚠️ Apagar toda a carteira e começar com $1.000?')) return;
   localStorage.removeItem(STORAGE_KEY);
-  const badge = document.getElementById('carteiraBadge');
-  if (badge) badge.style.display = 'none';
+  document.getElementById('carteiraBadge').style.display='none';
   renderCarteira();
 }
-
-function exportarHistorico() {
-  const p = loadPortfolio();
-  if (!p.trades.length) { alert('Nenhuma operação para exportar.'); return; }
-  const header = 'Data,Ativo,Tipo,Valor,Preço\n';
-  const rows = p.trades.map(t => `"${t.date}",${t.sym},${t.action},$${t.dollars.toFixed(2)},$${t.price.toFixed(6)}`).join('\n');
-  const blob = new Blob([header + rows], {type: 'text/csv'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'mentor-crypto-trades.csv';
-  a.click();
+function exportarHistorico(){
+  const p=loadPortfolio();
+  if(!p.trades.length){alert('Nenhuma operação para exportar.');return;}
+  const rows=['Data,Ativo,Tipo,Valor,Preço',...p.trades.map(t=>`"${t.date}",${t.sym},${t.action},$${t.dollars.toFixed(2)},$${t.price.toFixed(6)}`)];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='carteira-trades.csv';a.click();
 }
 
 // ═══════════════════════════════════════════════
@@ -1229,7 +1504,7 @@ function startCountdown(){
   countdownTimer=setInterval(()=>{
     const rem=Math.max(0,end-Date.now());
     const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
-    document.getElementById('countdown').textContent=`Próxima atualização automática em ${m}m ${String(s).padStart(2,'0')}s`;
+    document.getElementById('countdown').textContent=`Próxima atualização automática em ${m}m ${String(s).padStart(2,'0')}s · Robôs operam junto`;
     if(rem<=0){clearInterval(countdownTimer);iniciar(true);}
   },1000);
 }
@@ -1257,32 +1532,15 @@ iniciar();
 </script>
 
 <nav class="bottom-nav">
-  <button class="bn-item active" id="bn-sinais" onclick="showPanel('sinais',null)">
-    <span class="bn-icon">🔔</span>
-    <span class="bn-dot" id="bn-dot-sinais"></span>
-    Sinais
-  </button>
+  <button class="bn-item active" id="bn-sinais" onclick="showPanel('sinais',null)"><span class="bn-icon">🔔</span>Sinais</button>
   <div class="bn-sep"></div>
-  <button class="bn-item" id="bn-mercado" onclick="showPanel('mercado',null)">
-    <span class="bn-icon">📈</span>
-    Mercado
-  </button>
+  <button class="bn-item" id="bn-autotrader" onclick="showPanel('autotrader',null)"><span class="bn-icon">🤖</span>Robôs</button>
   <div class="bn-sep"></div>
-  <button class="bn-item" id="bn-fng" onclick="showPanel('fng',null)">
-    <span class="bn-icon">😰</span>
-    Sentimento
-  </button>
+  <button class="bn-item" id="bn-mercado" onclick="showPanel('mercado',null)"><span class="bn-icon">📈</span>Mercado</button>
   <div class="bn-sep"></div>
-  <button class="bn-item" id="bn-noticias" onclick="showPanel('noticias',null)">
-    <span class="bn-icon">🌍</span>
-    Notícias
-  </button>
+  <button class="bn-item" id="bn-fng" onclick="showPanel('fng',null)"><span class="bn-icon">😰</span>Sentimento</button>
   <div class="bn-sep"></div>
-  <button class="bn-item" id="bn-carteira" onclick="showPanel('carteira',null)">
-    <span class="bn-icon">💼</span>
-    <span class="bn-dot" id="carteiraBadge" style="display:none"></span>
-    Carteira
-  </button>
+  <button class="bn-item" id="bn-carteira" onclick="showPanel('carteira',null)"><span class="bn-icon">💼</span>Carteira</button>
 </nav>
 </body>
 </html>
